@@ -19,6 +19,7 @@ a comment). Keep it in the maintainer's private workspace, not in this repo.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from collections import Counter
@@ -60,7 +61,32 @@ def iter_files(root: Path):
             yield path
 
 
-def scan(root: Path, terms: list[str]):
+def load_allowlist(path: Path | None):
+    values = set()
+    contexts = {}
+    email_lines = {}
+    if path is None:
+        return values, contexts, email_lines
+    for line in path.read_text(encoding="utf-8").splitlines():
+        entry = line.strip()
+        if not entry or entry.startswith("#"):
+            continue
+        filename, separator, rule = entry.partition("\t")
+        if rule.startswith("email-line\t"):
+            expected_line = json.loads(rule.split("\t", 1)[1])
+            email, = RULES["email"].findall(expected_line)
+            email_lines.setdefault(filename, {})[expected_line] = email
+        elif separator:
+            before, term, after = json.loads(rule)
+            if not term or not (before or after):
+                raise ValueError(f"missing term or context for {filename}")
+            contexts.setdefault(filename, []).append((before, term, after))
+        else:
+            values.add(entry.split("#", 1)[0].strip())
+    return values, contexts, email_lines
+
+
+def scan(root: Path, terms: list[str], contexts=None, email_lines=None):
     # ASCII terms match whole words (a short term never hits inside a longer word);
     # CJK terms match anywhere.
     parts = [rf"\b{re.escape(t)}\b" if t.isascii() else re.escape(t) for t in terms]
@@ -70,12 +96,21 @@ def scan(root: Path, terms: list[str]):
             text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
+        filename = path.relative_to(root).as_posix()
+        allowed = (contexts or {}).get(filename, ())
+        remaining_email_lines = (email_lines or {}).get(filename, {}).copy()
         for lineno, line in enumerate(text.splitlines(), 1):
             for rule, rx in RULES.items():
                 for m in rx.finditer(line):
+                    if rule == "email" and remaining_email_lines.pop(line, None) == m.group():
+                        continue
                     yield path, lineno, rule, m.group(0)
             if term_rx:
                 for m in term_rx.finditer(line):
+                    if any(m.group() == term and line.startswith(after, m.end())
+                           and line.endswith(before, 0, m.start())
+                           for before, term, after in allowed):
+                        continue
                     yield path, lineno, "private-term", m.group(0)
 
 
@@ -84,11 +119,11 @@ def main() -> int:
     ap.add_argument("root", type=Path)
     ap.add_argument("--terms", type=Path, help="private terms file (never commit it)")
     ap.add_argument("--summary", action="store_true", help="print counts instead of every hit")
-    ap.add_argument("--allow", type=Path, help="file of exact strings to ignore, one per line")
+    ap.add_argument("--allow", type=Path, help="allowlist of synthetic values and path-specific private-term contexts")
     args = ap.parse_args()
 
-    allowed = set(load_terms(args.allow)) if args.allow else set()
-    hits = [h for h in scan(args.root, load_terms(args.terms)) if h[3] not in allowed]
+    allowed, contexts, email_lines = load_allowlist(args.allow)
+    hits = [h for h in scan(args.root, load_terms(args.terms), contexts, email_lines) if h[3] not in allowed]
 
     if args.summary:
         by_rule = Counter(h[2] for h in hits)

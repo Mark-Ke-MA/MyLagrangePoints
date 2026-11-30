@@ -176,7 +176,8 @@ class RescueEntryTests(unittest.TestCase):
 
     def installed_location(self):
         # Keep the real location checks; only package verification is synthetic.
-        patches=[patch.object(r,'PACKAGE',self.rescue/'releases/test'),
+        patches=[patch.object(r,'OWNER',Path.home()),
+                 patch.object(r,'PACKAGE',self.rescue/'releases/test'),
                  patch.object(r,'verify_package'),
                  patch.object(r,'VOLUME',self.base/'unmounted-volume')]
         for p in patches:p.start()

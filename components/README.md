@@ -39,8 +39,7 @@ cd runtime/vendor/cleanup && python3 -m unittest discover -s tests
 cd observatory && python3 -m unittest discover -s tests && for t in tests/*.mjs; do node "$t"; done
 ```
 
-Results of the sanitised snapshot on a laptop (Python 3.12, 2026-11-30). They
-match the unmodified source run on the same machine:
+Original laptop run before the rescue fixture was corrected (Python 3.12, 2026-11-30):
 
 | Suite | Result |
 | --- | --- |
@@ -50,9 +49,12 @@ match the unmodified source run on the same machine:
 | Runtime | 316 / 321 |
 | Cleanup | 66 / 67 |
 
-The six failures also fail on the unmodified source on that machine. Two need
-Python 3.14's `compression` module, which production uses. Four rescue tests
-expect the production backup volume to be mounted.
+Four Runtime rescue tests failed because the exported owner path did not match
+the test runner's home. The corrected fixture uses the runner's home for the
+owner check. All four passed without a mounted backup volume. The other
+two cases (one Runtime, one Cleanup) require Python 3.14's `compression` module
+and are expected to fail on the laptop's Python 3.12. On the host with Python
+3.14, the corrected snapshot passed all 324 Runtime and 85 Cleanup tests.
 
 ## Trying the observatory
 

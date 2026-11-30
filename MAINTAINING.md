@@ -27,7 +27,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| `export_config.private.json` | 各组件的源路径、收录与排除规则、文本替换表、观测台的结构改写 |
+| `export_config.private.json` | 各组件的源路径、收录与排除规则、文本替换表、观测台和公开版救援测试夹具的改写 |
 | `svg_map.private.json` | 图上的名称映射、布局改写、署名信息 |
 | `specimen_map.private.json` | 协议原文的名称与路径映射 |
 | `private_terms.txt` | 扫描器要查的私有词（人名、代号、主机名等） |
@@ -69,6 +69,14 @@
 - **贡献归属照实写**：能确证由 owner 拍板的决定，单独点名；首提人已无记录的机制，写成"owner 提出需求与约束，agent 设计与实现"。
 - **数字要注明口径和截止日期**。比如消息数只计 5 位正式 agent 主会话中的用户消息。
 
+## 提交署名
+
+- 作者一律用 owner 的 GitHub noreply 身份：`86090623+Mark-Ke-MA@users.noreply.github.com`。公开历史里不出现个人邮箱。
+- 实际参与写作的 agent 用 `Co-authored-by` 署名，照实写，不多不少：
+  - 本系统的 agent（模型服务为 Codex）：`Co-authored-by: Codex <noreply@openai.com>`
+  - 外部顾问 agent（Claude）：`Co-authored-by: Claude <noreply@anthropic.com>`
+- 署名属于事实陈述，可以写具体厂商；如果日后模型服务更换，改用新服务对应的署名。
+
 ## 绝对不能收录的内容
 
 - 凭证、密钥、令牌、平台配对信息、授权策略的实际取值、真实网络地址和主机名、可定位部署的标识（release 哈希、thread ID）；
@@ -77,8 +85,8 @@
 - 观测台的"对话活动"真实视图（会暴露作息）和灾备设施图（含私人信件）；
 - 角色立绘和头像。
 
-`tools/public_allow.txt` 只放合成值或已经脱敏的值。
+`tools/public_allow.txt` 的全局条目只收合成值或已经脱敏的值。正文中有意公开的用词按文件路径、命中词和两侧原文匹配；同一行的其他命中仍会报告。
 
 ## 环境
 
-需要 Python 3.11 以上、Go 1.26、Node、Google Chrome，以及 macOS 自带的 `sips`（打包 PDF 用）。在笔记本上用 Python 3.12 跑测试时，有 6 个失败与脱敏无关：2 个需要 Python 3.14 的 `compression` 模块，4 个 rescue 测试需要挂载外置盘。在常驻主机上，这些测试应当通过。
+需要 Python 3.11 以上、Go 1.26、Node、Google Chrome，以及 macOS 自带的 `sips`（打包 PDF 用）。首次导出时，脱敏后的 owner 路径与测试账户的主目录不匹配，导致 4 个救援测试失败。Runtime 导出规则把夹具里的 owner 设为测试账户的主目录，修正后 4 项均已通过，无需挂载备份盘。笔记本上其余 2 项失败（Runtime 和 Cleanup 各 1 项）只因 Python 3.12 缺少 Python 3.14 的 `compression` 模块，与脱敏无关。
