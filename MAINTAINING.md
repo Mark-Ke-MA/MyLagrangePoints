@@ -40,13 +40,13 @@
 2. **重新生成**（在仓库根目录执行）：
 
    ```bash
-   python3 tools/export_snapshot.py --config ../MyLagrangePoints-private/export_config.private.json --dest components
    python3 tools/sanitize_svg.py --map ../MyLagrangePoints-private/svg_map.private.json SRC.svg assets/diagrams/NAME.svg
+   python3 tools/export_snapshot.py --config ../MyLagrangePoints-private/export_config.private.json --dest components
    python3 tools/build_specimen.py --map ../MyLagrangePoints-private/specimen_map.private.json
    python3 portfolio/build.py
    ```
 
-   `sanitize_svg.py` 对每张图各跑一次。工作区图要加 `--agent <id>`，用来填字母头像。
+   顺序有讲究：先脱敏图，再导出。导出时会把 `assets/diagrams/` 里的图嵌进观测台首页，图没更新就会嵌进旧图。`sanitize_svg.py` 对每张图各跑一次。工作区图要加 `--agent <id>`，用来填字母头像。
 3. **跑测试**：结果应与现场源码一致。命令见 [components/README.md](components/README.md)。导出后新出现的失败，几乎都是替换表误伤了测试里依赖原字符串的地方。
 4. **扫描**：下面的命令必须 0 命中才能发布。
 
