@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mqelite.invalid/schemas/mqelite-l2-v1.schema.json",
+  "title": "MQElite L2 v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "date", "agent_id", "conversation_excerpts"],
+  "properties": {
+    "schema_version": {"const": "mqelite.l2.v1"},
+    "date": {"type": "string", "format": "date"},
+    "agent_id": {"type": "string", "minLength": 1},
+    "source_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "start_unix_ns", "end_unix_ns", "router_origin"],
+      "properties": {
+        "kind": {"const": "router_bootstrap_partial"},
+        "start_unix_ns": {"type": "string", "pattern": "^(?:0|[1-9][0-9]*)$"},
+        "end_unix_ns": {"type": "string", "pattern": "^(?:0|[1-9][0-9]*)$"},
+        "router_origin": {"enum": ["exact_initialization", "migration_baseline"]}
+      }
+    },
+    "conversation_excerpts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "content", "turn_index"],
+        "properties": {
+          "role": {"enum": ["user", "assistant"]},
+          "content": {"type": "string"},
+          "turn_index": {"type": "integer", "minimum": 0},
+          "time": {"type": "string", "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d)?$"},
+          "timestamp": {"type": "string", "format": "date-time"},
+          "message_type": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

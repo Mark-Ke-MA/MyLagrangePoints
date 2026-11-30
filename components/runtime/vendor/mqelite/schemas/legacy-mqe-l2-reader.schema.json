@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mqelite.invalid/schemas/legacy-mqe-l2-reader.schema.json",
+  "title": "Legacy MQE L2 reader contract",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["conversation_excerpts"],
+  "properties": {
+    "date": {"type": "string"},
+    "agent_id": {"type": "string"},
+    "conversation_excerpts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["content"],
+        "properties": {"content": {"type": "string"}}
+      }
+    }
+  }
+}

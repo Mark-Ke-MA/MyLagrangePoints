@@ -1,0 +1,3 @@
+# MQElite has no runtime dependencies.
+# Build backend declared and pinned in pyproject.toml: setuptools==75.8.0.
+# RC acceptance uses only Python standard-library tooling and the target SQLite.

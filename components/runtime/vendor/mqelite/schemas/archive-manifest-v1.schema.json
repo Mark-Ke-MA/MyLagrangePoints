@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mqelite.invalid/schemas/archive-manifest-v1.schema.json",
+  "title": "MQElite archive manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "persona_id", "calendar_month", "generation", "created_at", "source_type", "day_range", "empty_days", "members", "supersedes_generation", "tool_version"],
+  "properties": {
+    "schema_version": {"const": "mqelite.archive-manifest.v1"},
+    "persona_id": {"type": "string", "minLength": 1},
+    "calendar_month": {"type": "string", "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"},
+    "generation": {"type": "integer", "minimum": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "source_type": {"enum": ["native", "legacy_mqe", "mixed"]},
+    "day_range": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string", "format": "date"}},
+    "empty_days": {"type": "array", "items": {"type": "string", "format": "date"}, "uniqueItems": true},
+    "members": {"type": "array"},
+    "supersedes_generation": {"type": ["integer", "null"]},
+    "tool_version": {"type": "string", "minLength": 1},
+    "tar_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

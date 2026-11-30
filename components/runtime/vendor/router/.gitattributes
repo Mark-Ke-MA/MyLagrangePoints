@@ -1,0 +1,3 @@
+# Preserve upstream vendored source byte-for-byte. Some generated SDK files
+# intentionally contain trailing whitespace; do not normalize them on commit.
+vendor/** -whitespace

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==75.8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mqelite"
+version = "1.1.1"
+description = "Deterministic local conversation archive and bounded recall"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "MQElite contributors"}]
+dependencies = []
+
+[project.scripts]
+mqelite = "mqelite.cli:main"
+mqelite-run-all = "mqelite.fleet:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.unittest]
+start-directory = "tests"

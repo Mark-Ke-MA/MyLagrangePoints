@@ -1,0 +1,10 @@
+{
+  "codex_binary": "/Users/owner/.codex-router/bin/codex-REVIEWED_VERSION",
+  "unix_home": "/Users/owner",
+  "codex_home": "/Users/owner/.codex-homes/test-beta",
+  "workspace": "/Users/owner/Desktop/CodexSpace/Private_TestBeta_System",
+  "control_socket": "/Users/owner/.codex-homes/test-beta/app-server-control/app-server-control.sock",
+  "codex_user_config_seed_source": "/Users/owner/.codex-router/secrets/test-beta/codex-config/RELEASE_ID.user-seed.toml",
+  "codex_runtime_policy_source": "/Users/owner/.codex-router/secrets/test-beta/codex-config/RELEASE_ID.runtime-policy.toml",
+  "owner_policy_source": "/Users/owner/.codex-owner-policy/test-beta/applied-roots.txt"
+}

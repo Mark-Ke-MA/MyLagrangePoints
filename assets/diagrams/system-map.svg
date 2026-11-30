@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>Ke (Mark) Ma</dc:creator><dc:rights>© 2026 Ke (Mark) Ma. All rights reserved. No licence is granted to copy, modify or redistribute.</dc:rights><dc:source>https://github.com/Mark-Ke-MA/MyLagrangePoints</dc:source></rdf:Description></rdf:RDF></metadata>
+  <title id="title">Agent架构总览</title>
+  <desc id="description">常驻主机 上六个人格的 Agent 架构。每个自建设施对外单线进入、单线连向远端模型。展开的System单元内，GUI 分别进入main 和新开分支，继承分支由 main 派生，三个会话汇入本人人格总线。蓝线是 main 写入和三个会话独立召回，黄线是备份，清理只以两根互不交叉的红线连接分支。SSD 外置盘 为五位正式人格共享，Test 不接记忆和备份。原生直连 GUI 独立置于 常驻主机 外，以直线连接模型。所有模型连线均接入云朵底边。GUI 和原生直连共享 Skills、插件和 MCP 能力；六个人格各有权限门禁，main 带可轮换标签。</desc>
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f8f8f2"/><stop offset="1" stop-color="#eeefe8"/></linearGradient>
+    <linearGradient id="chassis" x2="0" y2="1"><stop stop-color="#e5e8e0"/><stop offset="1" stop-color="#c7cdc2"/></linearGradient>
+    <linearGradient id="metal" x2=".7" y2="1"><stop stop-color="#fcfdf9"/><stop offset=".5" stop-color="#cbd1c8"/><stop offset="1" stop-color="#eef1e8"/></linearGradient>
+    <linearGradient id="board" x2="1" y2="1"><stop stop-color="#293630"/><stop offset="1" stop-color="#18241f"/></linearGradient>
+    <linearGradient id="chip" x2="0" y2="1"><stop stop-color="#e4fa9c"/><stop offset="1" stop-color="#b9d870"/></linearGradient>
+    <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#34453e"/><stop offset="1" stop-color="#1d2924"/></linearGradient>
+    <linearGradient id="cloudFill" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e1e7dc"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#b8c2b0" opacity=".35"/></pattern>
+    <pattern id="boardGrid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#b5c3ae" opacity=".18"/></pattern>
+    <filter id="soft" x="-30%" y="-35%" width="170%" height="190%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#283b21" flood-opacity=".1"/></filter>
+    <filter id="raised" x="-30%" y="-35%" width="170%" height="190%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".18"/></filter>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#6b7969" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="lightArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#d5ef98" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <symbol id="window" viewBox="0 0 126 100">
+      <rect x="1" y="1" width="124" height="98" rx="11" fill="#e4e9de" stroke="#fff" stroke-opacity=".5"/>
+      <path d="M1 21H125" stroke="#b9c3b2"/>
+      <g fill="#9ba995"><circle cx="13" cy="11" r="2.3"/><circle cx="22" cy="11" r="2.3"/><circle cx="31" cy="11" r="2.3"/></g>
+      <path d="M89 34H115V54H100L94 60V54H89Z" fill="#b7ca8a"/>
+      <path d="M13 48H72V77H28L19 84V77H13Z" fill="#fff"/>
+      <path d="M24 58H60M24 66H50" stroke="#a7b39e" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="memory" viewBox="0 0 70 64">
+      <path d="M4 13V49C4 64 66 64 66 49V13" fill="#e4eff8" stroke="#90b0cc" stroke-width="1.5"/>
+      <path d="M4 29C4 44 66 44 66 29M4 43C4 58 66 58 66 43" fill="none" stroke="#90b0cc" stroke-width="1.4"/>
+      <ellipse cx="35" cy="13" rx="31" ry="11" fill="#f0f7fc" stroke="#90b0cc" stroke-width="1.5"/>
+      <path d="M25 13H45" stroke="#b0cce2" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="miniGui" viewBox="0 0 28 28">
+      <rect x="1" y="2" width="26" height="23" rx="4" fill="#eef1e8" stroke="#aeb9a4"/>
+      <path d="M2 9H26" stroke="#b8c3af"/><circle cx="6" cy="5.5" r="1" fill="#85957b"/>
+      <path d="M7 14H21M7 19H16" stroke="#9caf88" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  
+    <marker id="blueArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#86b8e5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="yellowArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#e7c16a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="redArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#e49a88" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="diskArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 7 4 1 7" fill="none" stroke="#bd9136" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <symbol id="trash" viewBox="0 0 34 36"><path d="M7 9H28L26 32H9Z" fill="#f6ddd4" stroke="#b76f5d" stroke-width="1.5"/><path d="M4 8H31M12 8V3H23V8M14 14V26M21 14V26" fill="none" stroke="#b76f5d" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="archive" viewBox="0 0 38 36"><rect x="3" y="10" width="32" height="23" rx="4" fill="#faedc9" stroke="#ad8536" stroke-width="1.5"/><rect x="1" y="3" width="36" height="9" rx="3" fill="#edcf83" stroke="#ad8536" stroke-width="1.5"/><path d="M14 21H24" stroke="#ad8536" stroke-width="2.4" stroke-linecap="round"/></symbol>
+
+    <symbol id="permission-gate" viewBox="0 0 24 28">
+      <path d="M4 25V3H20V25" fill="#293c30" stroke="#b1c895" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M6 5L16 8V23L6 25Z" fill="#bdd795" stroke="#d9e9bb" stroke-width="1.1" stroke-linejoin="round"/>
+      <circle cx="13" cy="16" r="1.2" fill="#526b41"/>
+    </symbol>
+    <symbol id="official-capabilities" viewBox="0 0 138 56">
+      <g transform="translate(7 1)">
+        <rect width="32" height="32" rx="9" fill="#e6eddc" stroke="#bbc9aa"/>
+        <path d="M10 6H22V26H10Q6 26 6 22V10Q6 6 10 6Z" fill="#fafcf5" stroke="#879c70" stroke-width="1.2"/>
+        <path d="M15 9L17 14 22 16 17 18 15 23 13 18 8 16 13 14Z" fill="#a4be78"/>
+      </g>
+      <g transform="translate(53 1)">
+        <rect width="32" height="32" rx="9" fill="#e4ebf0" stroke="#b3c3cc"/>
+        <path d="M7 7H12V5C12 2 18 2 18 5V7H24V12H26C29 12 29 18 26 18H24V24H18V26C18 29 12 29 12 26V24H7V18H5C2 18 2 12 5 12H7Z" fill="#fbfcff" stroke="#859fad" stroke-width="1.2" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(99 1)">
+        <rect width="32" height="32" rx="9" fill="#e9e6f0" stroke="#c5bdd1"/>
+        <path d="M8 9L16 17 24 9M16 17V25" fill="none" stroke="#9386a4" stroke-width="1.8" stroke-linecap="round"/>
+        <g fill="#fdfbff" stroke="#9386a4" stroke-width="1.4"><circle cx="8" cy="9" r="3.5"/><circle cx="24" cy="9" r="3.5"/><circle cx="16" cy="24" r="3.5"/></g>
+      </g>
+      <g text-anchor="middle" font-size="14" fill="#7f8c76"><text x="23" y="51">Skills</text><text x="69" y="51">插件</text><text x="115" y="51">MCP</text></g>
+    </symbol>
+</defs>
+  <style>
+    text { font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif; fill:#293a2d; }
+    .white { fill:#eef2e5; } .muted { fill:#7f8c76; }
+    .nickname { fill:#7f8c76; font-size:17px; font-style:italic; }
+    .wire { fill:none; stroke:#828a7c; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+    .message { fill:none; stroke:#bcc7b4; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .blue { fill:none; stroke:#86b8e5; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
+    .yellow { fill:none; stroke:#e7c16a; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+    .red { fill:none; stroke:#e49a88; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
+    .host-backup { fill:none; stroke:#bd9136; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  </style>
+  <rect width="1600" height="900" fill="url(#paper)"/>
+  <g transform="translate(36 35)" fill="#7a925f"><circle r="4"/><circle cx="13" r="4"/><circle cx="26" r="4"/><circle cy="13" r="4"/><circle cx="13" cy="13" r="4"/><circle cx="26" cy="13" r="4"/></g>
+  <text x="81" y="54" font-size="30" font-weight="550" letter-spacing="-.7">Agent架构总览</text>
+
+  <ellipse cx="793" cy="877" rx="480" ry="15" fill="#c5cfbc" opacity=".2"/>
+  <rect x="275" y="94" width="1045" height="779" rx="30" fill="url(#chassis)" stroke="#bdc7b3"/>
+  <rect x="275" y="82" width="1045" height="779" rx="30" fill="#f7f9f1" stroke="#bac7b0" filter="url(#soft)"/>
+  <rect x="289" y="96" width="1017" height="749" rx="23" fill="url(#grid)"/>
+  <g transform="translate(298 101)"><rect width="25" height="18" rx="6" fill="url(#metal)" stroke="#a5b19d"/><rect x="6" y="11" width="13" height="2" rx="1" fill="#9ba895"/></g>
+  <text x="335" y="118" font-size="22" font-weight="500">Mac mini</text>
+  <text x="1290" y="118" text-anchor="end" class="nickname">常驻主机</text>
+  <text x="365" y="243" text-anchor="middle" font-size="17" class="muted">官方 GUI</text>
+  <text x="479" y="140" font-size="17" class="muted">自建设施</text>
+  <path d="M297 291V776" class="wire"/>
+  <rect x="306" y="865" width="24" height="3" rx="1.5" fill="#899b7e"/>
+  <circle cx="1288" cy="867" r="2" fill="#95a888"/>
+
+<path id="shared-ssd-link" d="M1290 509V816" class="host-backup" marker-end="url(#diskArrow)"/><g id="lane-system" data-persona="system" data-expanded="true" transform="translate(0 -179)"><!-- Expanded facility: main above-left, two distinct forks below-right. -->
+  <rect x="475" y="328" width="747" height="370" rx="20" fill="#c4d0b6" opacity=".5"/>
+  <rect x="475" y="325" width="747" height="370" rx="20" fill="url(#board)" stroke="#576d47" filter="url(#raised)"/>
+  <rect x="476" y="326" width="745" height="368" rx="19" fill="url(#boardGrid)"/>
+  <circle cx="500" cy="344" r="10" fill="#22c55e"/>
+  <text x="520" y="351" font-size="20" class="white" font-weight="500">System</text>
+
+  <path d="M297 470H318" class="wire"/>
+  <use xlink:href="#window" x="320" y="432" width="96" height="76"/>
+  <path data-edge="gui-entry" data-persona="system" d="M416 470H475" class="wire" marker-end="url(#arrow)"/><path d="M475 470H500" class="message"/>
+  <path data-edge="gui-main" data-persona="system" d="M500 470V389H520" class="message" marker-end="url(#lightArrow)"/>
+  <path data-edge="gui-new" data-persona="system" d="M500 470V532H820" class="message" marker-end="url(#lightArrow)"/>
+
+  <!-- One writing edge; three distinct and adjacent recall paths. -->
+  <path id="memory-write" data-edge="write" data-from="main" data-to="memory" d="M544 433V631" class="blue" marker-end="url(#blueArrow)"/>
+  <path id="recall-main" data-edge="recall" data-to="main" d="M610 631V455" class="blue" marker-end="url(#blueArrow)"/>
+  <path id="recall-inherited" data-edge="recall" data-to="inherited" d="M622 631V584Q622 574 632 574H770Q780 574 780 564V491Q780 481 790 481H820" class="blue" marker-end="url(#blueArrow)"/>
+  <path id="recall-new" data-edge="recall" data-to="new" d="M634 631V596Q634 586 644 586H782Q792 586 792 576V553Q792 543 802 543H820" class="blue" marker-end="url(#blueArrow)"/>
+
+  <!-- Three nested, noncrossing amber paths enter three separate backup ports. -->
+  <path id="backup-main" data-edge="backup" data-from="main" d="M730 425H1074Q1084 425 1084 435V596Q1084 606 1074 606H854Q844 606 844 616V631" class="yellow" marker-end="url(#yellowArrow)"/>
+  <path id="backup-inherited" data-edge="backup" data-from="inherited" d="M1040 484H1062Q1072 484 1072 494V584Q1072 594 1062 594H842Q832 594 832 604V631" class="yellow" marker-end="url(#yellowArrow)"/>
+  <path id="backup-new" data-edge="backup" data-from="new" d="M1040 546H1050Q1060 546 1060 556V572Q1060 582 1050 582H830Q820 582 820 592V631" class="yellow" marker-end="url(#yellowArrow)"/>
+  <path data-edge="memory-backup" d="M699 655H756" class="yellow" marker-end="url(#yellowArrow)"/>
+
+  <!-- Two nested cleanup paths have no mutual crossing; main has no cleanup edge. -->
+  <path id="cleanup-inherited" data-edge="cleanup" data-to="inherited" d="M1128 631V479Q1128 469 1118 469H1040" class="red" marker-end="url(#redArrow)"/>
+  <path id="cleanup-new" data-edge="cleanup" data-to="new" d="M1116 631V541Q1116 531 1106 531H1040" class="red" marker-end="url(#redArrow)"/>
+
+  <!-- Red overpasses amber without junctions. -->
+  <path d="M1078 469H1090M1066 531H1078M1078 531H1090" fill="none" stroke="#233028" stroke-width="6"/>
+  <path d="M1078 469Q1084 462 1090 469M1066 531Q1072 524 1078 531M1078 531Q1084 524 1090 531" fill="none" stroke="#233028" stroke-width="5.5"/><path d="M1078 469Q1084 462 1090 469M1066 531Q1072 524 1078 531M1078 531Q1084 524 1090 531" class="red"/>
+
+  <!-- Message crossings use bridges, while maintenance edges remain independent. -->
+  <path d="M538 532H550M604 532H616M774 532H786" stroke="#233028" stroke-width="6"/>
+  <path d="M538 532Q544 524 550 532M604 532Q610 524 616 532M774 532Q780 524 786 532" fill="none" stroke="#233028" stroke-width="5.5"/><path d="M538 532Q544 524 550 532M604 532Q610 524 616 532M774 532Q780 524 786 532" class="message"/>
+  <path data-edge="main-fork" data-persona="system" d="M730 414H753Q763 414 763 424V459Q763 469 773 469H820" class="message" marker-end="url(#lightArrow)"/>
+  <path d="M757 425H769" stroke="#233028" stroke-width="6"/>
+  <path d="M757 425Q763 417 769 425" fill="none" stroke="#233028" stroke-width="5.5"/><path d="M757 425Q763 417 769 425" class="yellow"/>
+
+  <!-- The whole main block is a shield, not a lock badge on a rectangle. -->
+  <path d="M536 367H714Q730 367 730 383V426Q730 441 625 457Q520 441 520 426V383Q520 367 536 367Z" fill="url(#chip)" stroke="#e8f8ba" stroke-width="1.7"/>
+  <path d="M538 376H712Q720 376 720 386V422Q720 432 625 447Q530 432 530 422V386Q530 376 538 376Z" fill="none" stroke="#94ac66" opacity=".55"/>
+  <text x="625" y="414" text-anchor="middle" font-size="22" font-weight="550">main</text>
+  <path d="M680 448V473" fill="none" stroke="#b9d870" stroke-width="1.3"/>
+  <g id="main-rotation-tag" transform="translate(628 473)">
+    <rect width="104" height="26" rx="9" fill="url(#chip)" stroke="#b3ce80"/>
+    <path d="M12 9A5 5 0 0 1 20 11M20 11V7M20 11H16M20 17A5 5 0 0 1 12 15M12 15V19M12 15H16" fill="none" stroke="#5a723e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="32" y="18" font-size="15" style="fill:#4b6336">可轮换</text>
+  </g>
+  <rect x="820" y="447" width="220" height="46" rx="11" fill="#364832" stroke="#9fb889"/>
+  <text x="930" y="476" text-anchor="middle" font-size="19" class="white">分支 · 继承</text>
+  <rect x="820" y="509" width="220" height="46" rx="11" fill="#303f2e" stroke="#8fa77a"/>
+  <text x="930" y="538" text-anchor="middle" font-size="19" class="white">分支 · 新开</text>
+
+  <!-- Exactly equal 184px blocks, 57px gaps, centered in the 747px facility. -->
+  <rect x="515" y="631" width="184" height="49" rx="11" fill="#dceaf6" stroke="#87b0d2"/>
+  <use xlink:href="#memory" x="526" y="638" width="40" height="37"/>
+  <text x="574" y="661" font-size="19" style="fill:#426786">日级记忆</text>
+  <rect x="756" y="631" width="184" height="49" rx="11" fill="#f5e6b6" stroke="#d2b05f"/>
+  <use xlink:href="#archive" x="768" y="639" width="35" height="33"/>
+  <text x="811" y="661" font-size="19" style="fill:#805d26">周级备份</text>
+  <rect x="997" y="631" width="184" height="49" rx="11" fill="#f2dcd3" stroke="#cf9481"/>
+  <use xlink:href="#trash" x="1009" y="638" width="32" height="34"/>
+  <text x="1049" y="661" font-size="19" style="fill:#995b4e">定期清理</text>
+  <path data-edge="host-backup" data-persona="system" d="M848 680V683Q848 688 854 688H1290" class="host-backup"/>
+  <circle cx="1290" cy="688" r="2.5" fill="#bd9136"/>
+
+<g data-edge="model-main" data-persona="system"><path d="M730 389H1146" fill="none" stroke="#233028" stroke-width="5.5"/><path d="M730 389H1146" class="message" marker-end="url(#lightArrow)"/></g><g data-edge="model-inherited" data-persona="system"><path d="M1040 454H1079Q1084 447 1089 454H1146" fill="none" stroke="#233028" stroke-width="5.5"/><path d="M1040 454H1079Q1084 447 1089 454H1146" class="message" marker-end="url(#lightArrow)"/></g><g data-edge="model-new" data-persona="system"><path d="M1040 516H1067Q1072 509 1077 516H1079Q1084 509 1089 516H1123Q1128 509 1133 516H1146" fill="none" stroke="#233028" stroke-width="5.5"/><path d="M1040 516H1067Q1072 509 1077 516H1079Q1084 509 1089 516H1123Q1128 509 1133 516H1146" class="message" marker-end="url(#lightArrow)"/></g><path id="bus-system" d="M1146 389V516M1146 454H1222" class="message"/>
+  <g id="permission-system" data-role="permission-gate" data-persona="system">
+    <rect x="1014" y="329" width="198" height="30" rx="8" fill="#2e4030" stroke="#637b53"/>
+    <text x="1113" y="351" text-anchor="middle" font-size="18" style="fill:#c2d4ac">权限审查</text>
+    <path d="M1172 359V443" fill="none" stroke="#94ad79" stroke-width="1.2" marker-end="url(#lightArrow)"/>
+    <use xlink:href="#permission-gate" x="1160" y="440" width="24" height="28"/>
+  </g>
+</g>
+  <g id="lane-pathway" data-persona="pathway" data-expanded="false">
+    <path d="M297 552H337" class="wire"/>
+    <use xlink:href="#miniGui" x="340" y="528" width="48" height="48"/>
+    <rect x="475" y="533" width="747" height="44" rx="12" fill="#e0e6d7"/>
+    <rect x="475" y="530" width="747" height="44" rx="12" fill="#fffef9" stroke="#b8c9a8"/>
+    <path data-edge="gui-entry" data-persona="pathway" d="M391 552H475" class="wire" marker-end="url(#arrow)"/>
+    <circle data-role="persona-dot" cx="499" cy="552" r="8" fill="#f472b6"/>
+    <text x="520" y="559" font-size="18" font-weight="500">Pathway<tspan x="592"></tspan></text>
+    <path d="M771 533H921Q931 533 931 543V552Q931 559 851 566Q761 559 761 552V543Q761 533 771 533Z" fill="#deebc3" stroke="#a8be8c"/>
+    <text x="846" y="556" text-anchor="middle" font-size="16">main</text>
+<path data-edge="host-backup" data-persona="pathway" d="M1114 557V568Q1114 578 1124 578H1290" class="host-backup"/><circle cx="1290" cy="578" r="2.5" fill="#bd9136"/><circle data-role="memory-dot" cx="1084" cy="552" r="5.5" fill="#86b8e5"/><circle data-role="backup-dot" cx="1114" cy="552" r="5.5" fill="#e7c16a" stroke="#d4b05d" stroke-width="1"/><circle data-role="cleanup-dot" cx="1144" cy="552" r="5.5" fill="#e49a88"/><use data-role="permission-gate" data-persona="pathway" xlink:href="#permission-gate" x="1160" y="538" width="24" height="28"/></g>
+  <g id="lane-coding" data-persona="coding" data-expanded="false">
+    <path d="M297 608H337" class="wire"/>
+    <use xlink:href="#miniGui" x="340" y="584" width="48" height="48"/>
+    <rect x="475" y="589" width="747" height="44" rx="12" fill="#e0e6d7"/>
+    <rect x="475" y="586" width="747" height="44" rx="12" fill="#fffef9" stroke="#b8c9a8"/>
+    <path data-edge="gui-entry" data-persona="coding" d="M391 608H475" class="wire" marker-end="url(#arrow)"/>
+    <circle data-role="persona-dot" cx="499" cy="608" r="8" fill="#ef4444"/>
+    <text x="520" y="615" font-size="18" font-weight="500">Coding<tspan x="592"></tspan></text>
+    <path d="M771 589H921Q931 589 931 599V608Q931 615 851 622Q761 615 761 608V599Q761 589 771 589Z" fill="#deebc3" stroke="#a8be8c"/>
+    <text x="846" y="612" text-anchor="middle" font-size="16">main</text>
+<path data-edge="host-backup" data-persona="coding" d="M1114 613V624Q1114 634 1124 634H1290" class="host-backup"/><circle cx="1290" cy="634" r="2.5" fill="#bd9136"/><circle data-role="memory-dot" cx="1084" cy="608" r="5.5" fill="#86b8e5"/><circle data-role="backup-dot" cx="1114" cy="608" r="5.5" fill="#e7c16a" stroke="#d4b05d" stroke-width="1"/><circle data-role="cleanup-dot" cx="1144" cy="608" r="5.5" fill="#e49a88"/><use data-role="permission-gate" data-persona="coding" xlink:href="#permission-gate" x="1160" y="594" width="24" height="28"/></g>
+  <g id="lane-research" data-persona="research" data-expanded="false">
+    <path d="M297 664H337" class="wire"/>
+    <use xlink:href="#miniGui" x="340" y="640" width="48" height="48"/>
+    <rect x="475" y="645" width="747" height="44" rx="12" fill="#e0e6d7"/>
+    <rect x="475" y="642" width="747" height="44" rx="12" fill="#fffef9" stroke="#b8c9a8"/>
+    <path data-edge="gui-entry" data-persona="research" d="M391 664H475" class="wire" marker-end="url(#arrow)"/>
+    <circle data-role="persona-dot" cx="499" cy="664" r="8" fill="#eab308"/>
+    <text x="520" y="671" font-size="18" font-weight="500">Research<tspan x="592"></tspan></text>
+    <path d="M771 645H921Q931 645 931 655V664Q931 671 851 678Q761 671 761 664V655Q761 645 771 645Z" fill="#deebc3" stroke="#a8be8c"/>
+    <text x="846" y="668" text-anchor="middle" font-size="16">main</text>
+<path data-edge="host-backup" data-persona="research" d="M1114 669V680Q1114 690 1124 690H1290" class="host-backup"/><circle cx="1290" cy="690" r="2.5" fill="#bd9136"/><circle data-role="memory-dot" cx="1084" cy="664" r="5.5" fill="#86b8e5"/><circle data-role="backup-dot" cx="1114" cy="664" r="5.5" fill="#e7c16a" stroke="#d4b05d" stroke-width="1"/><circle data-role="cleanup-dot" cx="1144" cy="664" r="5.5" fill="#e49a88"/><use data-role="permission-gate" data-persona="research" xlink:href="#permission-gate" x="1160" y="650" width="24" height="28"/></g>
+  <g id="lane-life" data-persona="life" data-expanded="false">
+    <path d="M297 720H337" class="wire"/>
+    <use xlink:href="#miniGui" x="340" y="696" width="48" height="48"/>
+    <rect x="475" y="701" width="747" height="44" rx="12" fill="#e0e6d7"/>
+    <rect x="475" y="698" width="747" height="44" rx="12" fill="#fffef9" stroke="#b8c9a8"/>
+    <path data-edge="gui-entry" data-persona="life" d="M391 720H475" class="wire" marker-end="url(#arrow)"/>
+    <circle data-role="persona-dot" cx="499" cy="720" r="8" fill="#3b82f6"/>
+    <text x="520" y="727" font-size="18" font-weight="500">Life<tspan x="592"></tspan></text>
+    <path d="M771 701H921Q931 701 931 711V720Q931 727 851 734Q761 727 761 720V711Q761 701 771 701Z" fill="#deebc3" stroke="#a8be8c"/>
+    <text x="846" y="724" text-anchor="middle" font-size="16">main</text>
+<path data-edge="host-backup" data-persona="life" d="M1114 725V736Q1114 746 1124 746H1290" class="host-backup"/><circle cx="1290" cy="746" r="2.5" fill="#bd9136"/><circle data-role="memory-dot" cx="1084" cy="720" r="5.5" fill="#86b8e5"/><circle data-role="backup-dot" cx="1114" cy="720" r="5.5" fill="#e7c16a" stroke="#d4b05d" stroke-width="1"/><circle data-role="cleanup-dot" cx="1144" cy="720" r="5.5" fill="#e49a88"/><use data-role="permission-gate" data-persona="life" xlink:href="#permission-gate" x="1160" y="706" width="24" height="28"/></g>
+  <g id="lane-tester" data-persona="tester" data-expanded="false">
+    <path d="M297 776H337" class="wire"/>
+    <use xlink:href="#miniGui" x="340" y="752" width="48" height="48"/>
+    <rect x="475" y="757" width="747" height="44" rx="12" fill="#e0e6d7"/>
+    <rect x="475" y="754" width="747" height="44" rx="12" fill="#fffef9" stroke="#b8c9a8"/>
+    <path data-edge="gui-entry" data-persona="tester" d="M391 776H475" class="wire" marker-end="url(#arrow)"/>
+    <circle data-role="persona-dot" cx="499" cy="776" r="8" fill="#626a70"/>
+    <text x="520" y="783" font-size="18" font-weight="500">Test</text>
+    <path d="M771 757H921Q931 757 931 767V776Q931 783 851 790Q761 783 761 776V767Q761 757 771 757Z" fill="#deebc3" stroke="#a8be8c"/>
+    <text x="846" y="780" text-anchor="middle" font-size="16">main</text>
+<circle data-role="memory-dot" cx="1084" cy="776" r="5.5" fill="#fffef9" stroke="#86b8e5" stroke-width="1.4"/><circle data-role="backup-dot" cx="1114" cy="776" r="5.5" fill="#fffef9" stroke="#d4b05d" stroke-width="1"/><circle data-role="cleanup-dot" cx="1144" cy="776" r="5.5" fill="#e49a88"/><use data-role="permission-gate" data-persona="tester" xlink:href="#permission-gate" x="1160" y="762" width="24" height="28"/></g><text x="1480" y="148" text-anchor="middle" font-size="27" font-weight="550">模型服务</text><text x="1480" y="176" text-anchor="middle" font-size="18" class="muted">可替换</text><g id="model-cloud" transform="translate(0 -200)">
+
+  <ellipse cx="1481" cy="550" rx="89" ry="10" fill="#bfccb3" opacity=".2"/>
+  <path d="M1408 516C1377 516 1371 470 1400 459C1396 428 1426 408 1451 423C1471 390 1519 401 1527 434C1564 431 1585 461 1569 485C1586 513 1562 531 1538 531H1411Z" fill="#c9d4be"/>
+  <path d="M1408 507C1377 507 1371 461 1400 450C1396 419 1426 399 1451 414C1471 381 1519 392 1527 425C1564 422 1585 452 1569 476C1586 504 1562 522 1538 522H1411Z" fill="url(#cloudFill)" stroke="#a8b99d" stroke-width="1.4"/>
+  <g transform="translate(1480 459)" fill="none" stroke="#587849" stroke-width="2.2"><path d="M0-21 18-10 18 11 0 22-18 11-18-10Z"/><path d="m0-21 0 21 18 11M18-10 0 0-18 11M0 22 0 0-18-10"/><circle r="5" fill="#d9edb5"/></g>
+
+</g><g id="remote-system" data-edge="model-link" data-persona="system" data-port-x="1420" data-port-y="322"><path d="M1222 275H1238Q1248 275 1248 285V339Q1248 349 1258 349H1410Q1420 349 1420 339V322" fill="none" stroke="#f7f9f1" stroke-width="5.5"/><path d="M1222 275H1238Q1248 275 1248 285V339Q1248 349 1258 349H1410Q1420 349 1420 339V322" class="wire" marker-start="url(#arrow)" marker-end="url(#arrow)"/></g><g id="remote-pathway" data-edge="model-link" data-persona="pathway" data-port-x="1438" data-port-y="322"><path d="M1222 552H1284Q1290 544 1296 552H1428Q1438 552 1438 542V322" fill="none" stroke="#f7f9f1" stroke-width="5.5"/><path d="M1222 552H1284Q1290 544 1296 552H1428Q1438 552 1438 542V322" class="wire" marker-start="url(#arrow)" marker-end="url(#arrow)"/></g><g id="remote-coding" data-edge="model-link" data-persona="coding" data-port-x="1456" data-port-y="322"><path d="M1222 608H1284Q1290 600 1296 608H1446Q1456 608 1456 598V322" fill="none" stroke="#f7f9f1" stroke-width="5.5"/><path d="M1222 608H1284Q1290 600 1296 608H1446Q1456 608 1456 598V322" class="wire" marker-start="url(#arrow)" marker-end="url(#arrow)"/></g><g id="remote-research" data-edge="model-link" data-persona="research" data-port-x="1474" data-port-y="322"><path d="M1222 664H1284Q1290 656 1296 664H1464Q1474 664 1474 654V322" fill="none" stroke="#f7f9f1" stroke-width="5.5"/><path d="M1222 664H1284Q1290 656 1296 664H1464Q1474 664 1474 654V322" class="wire" marker-start="url(#arrow)" marker-end="url(#arrow)"/></g><g id="remote-life" data-edge="model-link" data-persona="life" data-port-x="1492" data-port-y="322"><path d="M1222 720H1284Q1290 712 1296 720H1482Q1492 720 1492 710V322" fill="none" stroke="#f7f9f1" stroke-width="5.5"/><path d="M1222 720H1284Q1290 712 1296 720H1482Q1492 720 1492 710V322" class="wire" marker-start="url(#arrow)" marker-end="url(#arrow)"/></g><g id="remote-tester" data-edge="model-link" data-persona="tester" data-port-x="1510" data-port-y="322"><path d="M1222 776H1284Q1290 768 1296 776H1500Q1510 776 1510 766V322" fill="none" stroke="#f7f9f1" stroke-width="5.5"/><path d="M1222 776H1284Q1290 768 1296 776H1500Q1510 776 1510 766V322" class="wire" marker-start="url(#arrow)" marker-end="url(#arrow)"/></g>
+  <g transform="translate(1180 822)">
+    <rect y="6" width="125" height="30" rx="9" fill="#acbaa0" stroke="#94a884"/>
+    <rect width="125" height="29" rx="9" fill="url(#metal)" stroke="#b2bfa7"/>
+    <path d="M13 8H110M13 14H110" stroke="#a9b69c" opacity=".6"/>
+    <rect x="12" y="22" width="22" height="3" rx="1.5" fill="#788e65"/>
+  </g>
+  <text x="1119" y="831" font-size="22" font-weight="500">SSD</text>
+  <text x="1119" y="856" class="nickname">外置盘</text>
+  <text x="308" y="832" font-size="17" class="muted">7/24 开机联网</text>
+
+  <!-- Independent native GUI outside the host, with one straight dashed model link. -->
+  <g id="native-control">
+    <use xlink:href="#miniGui" x="1504" y="823" width="48" height="48"/>
+    <g id="remote-native" data-edge="native-link" data-port-x="1528" data-port-y="322">
+      <path d="M1528 823V322" fill="none" stroke="#f7f9f1" stroke-width="5"/>
+      <path d="M1528 823V322" fill="none" stroke="#abb99c" stroke-width="1.7" stroke-dasharray="5 7" marker-end="url(#arrow)"/>
+    </g>
+    <text x="1528" y="891" text-anchor="middle" font-size="18" class="muted">原生直连</text>
+  </g>
+  <g id="gui-official-capabilities" data-role="official-capabilities">
+    <path d="M386 376V331" class="wire" marker-end="url(#arrow)"/>
+    <use xlink:href="#official-capabilities" x="317" y="380" width="138" height="56"/>
+  </g>
+  <g id="native-official-capabilities" data-role="official-capabilities">
+    <use xlink:href="#official-capabilities" x="1340" y="823" width="138" height="56"/>
+    <path d="M1478 840H1504" class="wire" marker-end="url(#arrow)"/>
+  </g>
+  <!-- Phone entry points: recognizable icons, not a list of capabilities. -->
+  <g transform="translate(46 185)">
+    <circle r="24" fill="#e5eadc" stroke="#b6c3a9"/>
+    <g fill="none" stroke="#627b52" stroke-width="1.6"><path d="M0-13 11-6 11 7 0 14-11 7-11-6Z"/><path d="m0-13 0 13 11 7M11-6 0 0-11 7M0 14 0 0-11-6"/></g>
+    <text y="49" text-anchor="middle" font-size="17">官方 App</text>
+  </g>
+  <g transform="translate(125 185)">
+    <circle r="24" fill="#dfeaf0" stroke="#abc0c9"/>
+    <path d="m-14-2 29-11-7 28-10-9-6 7 2-10 16-12-20 9Z" fill="#fff" stroke="#7297a9" stroke-width="1.4" stroke-linejoin="round"/>
+    <text y="49" text-anchor="middle" font-size="17">TG</text>
+  </g>
+  <g transform="translate(204 185)">
+    <circle r="24" fill="#e3e7ef" stroke="#b9c2d5"/>
+    <path d="m-13-7 9-7 8 14-9 8Z" fill="#829bb9"/><path d="m-5 8 17-16 5 10-19 13Z" fill="#7ea79d"/><path d="m-5 8 5 7 17-13-5-3Z" fill="#a6b5c7"/>
+    <text y="49" text-anchor="middle" font-size="17">飞书</text>
+  </g>
+  <path d="M46 243V249H204V243M125 249V269" class="wire"/>
+  <ellipse cx="125" cy="445" rx="54" ry="7" fill="#c2cdb7" opacity=".22"/>
+  <rect x="84" y="267" width="85" height="166" rx="17" fill="#c8d3bd" stroke="#98aa8b"/>
+  <rect x="88" y="271" width="77" height="158" rx="14" fill="#293b2e"/>
+  <rect x="105" y="271" width="42" height="10" rx="5" fill="#c8d3bd"/>
+  <rect x="97" y="299" width="59" height="112" rx="7" fill="#edf1e4"/>
+  <rect x="123" y="314" width="26" height="15" rx="5" fill="#c4d99e"/>
+  <rect x="104" y="343" width="42" height="31" rx="5" fill="#fff"/>
+  <path d="M110 352H139M110 360H131" stroke="#a8b999" stroke-width="2" stroke-linecap="round"/>
+  <rect x="111" y="420" width="31" height="3" rx="1.5" fill="#aabf95"/>
+  <text x="125" y="474" text-anchor="middle" font-size="22" font-weight="500">iPhone</text>
+  <path d="M169 350H243Q253 350 253 360V366Q253 376 263 376H297" class="wire"/>
+
+  <!-- 笔记本's keyboard and screen make the remote workstation tangible. -->
+  <ellipse cx="129" cy="721" rx="111" ry="10" fill="#c0ccb4" opacity=".2"/>
+  <path d="M48 582Q48 574 56 574H204Q212 574 212 582V702H48Z" fill="#d7ddcf" stroke="#8f9f83" stroke-width="1.3"/>
+  <rect x="55" y="581" width="150" height="111" rx="4" fill="url(#screen)"/>
+  <path d="M110 581H149V584Q149 588 145 588H114Q110 588 110 584Z" fill="#d7ddcf"/>
+  <g transform="translate(71 602)"><rect width="117" height="73" rx="5" fill="#e8eede"/><path d="M0 14H117" stroke="#c0ccb3"/><circle cx="8" cy="7" r="1.5" fill="#819573"/><circle cx="14" cy="7" r="1.5" fill="#a3b691"/><rect x="79" y="24" width="29" height="13" rx="4" fill="#c3d999"/><rect x="10" y="44" width="72" height="20" rx="4" fill="#fff"/><path d="M17 51H69M17 57H54" stroke="#aebfa0" stroke-width="2" stroke-linecap="round"/></g>
+  <path d="M48 702H212L245 727Q248 734 237 737H23Q13 734 17 727Z" fill="url(#metal)" stroke="#9da991"/>
+  <path d="m57 708-15 14H220L204 708Z" fill="#a5b39a"/>
+  <g stroke="#cbd5bf" stroke-width="1.3"><path d="M60 708 48 722M75 708 66 722M90 708 84 722M105 708 102 722M120 708V722M135 708 138 722M150 708 156 722M165 708 174 722M180 708 192 722M195 708 210 722M51 715H212"/></g>
+  <path d="M101 727H157L162 733H96Z" fill="#c9d2c0" stroke="#a9b79e"/>
+  <text x="129" y="775" text-anchor="middle" font-size="22" font-weight="500">MacBook</text><text x="129" y="802" text-anchor="middle" class="nickname">笔记本</text>
+  <path d="M213 633H245Q258 633 258 646V655Q258 667 270 667H297" class="wire"/>
+<text id="art-credits" x="40" y="892" text-anchor="start" style="font-size:12px;fill:#52665b;opacity:.58">© 2026 Ke (Mark) Ma · MyLagrangePoints</text>
+</svg>

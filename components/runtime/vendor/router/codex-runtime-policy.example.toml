@@ -1,0 +1,60 @@
+# Release-protected Router runtime policy. It is rendered into app-server -c
+# overrides and is never installed as a Codex profile or merged into the
+# user's config.toml.
+
+default_permissions = "persona-standard"
+
+[features.network_proxy]
+enabled = true
+domains = {}
+
+[permissions.persona-standard]
+description = "Write owner-defined workspace roots, read owner-defined inspection roots, and block command networking."
+extends = ":workspace"
+
+[permissions.persona-standard.workspace_roots]
+"/Users/owner/Desktop/CodexSpace/<private_workspace>" = true
+"/Users/owner/Desktop/CodexSpace/Public_Inbox" = true
+"/Users/owner/Desktop/CodexSpace/Public_Tools" = true
+# BEGIN OWNER-MANAGED EXTRA WRITABLE ROOTS
+# END OWNER-MANAGED EXTRA WRITABLE ROOTS
+
+[permissions.persona-standard.filesystem]
+":root" = "deny"
+":minimal" = "read"
+# Immutable developer-toolchain baseline: installed binaries, libraries, SDKs,
+# shims, interpreter standard libraries and package data are readable/executable.
+"/opt/homebrew" = "read"
+"/usr/local" = "read"
+"/Library/Developer/CommandLineTools" = "read"
+"/Library/Frameworks" = "read"
+"/Library/Java/JavaVirtualMachines" = "read"
+"/Users/owner/.pyenv" = "read"
+"/Users/owner/.bun" = "read"
+"/Users/owner/.local/bin" = "read"
+"/Users/owner/.local/share/uv" = "read"
+"/Users/owner/.local/bin/codex" = "deny"
+"/Users/owner/.local/bin/codex-code-mode-host" = "deny"
+"/Users/owner/.local/bin/openclaw.bak" = "deny"
+# Persona-owned installed plugin instructions and assets. Runtime state remains
+# read-only; plugin installation/removal is an owner/CLI maintenance action.
+"/Users/owner/.codex-homes/<new_persona>/plugins/cache" = "read"
+# BEGIN OWNER-MANAGED EXTRA READABLE ROOTS
+# END OWNER-MANAGED EXTRA READABLE ROOTS
+
+[permissions.persona-standard.network]
+enabled = false
+
+[permissions.persona-networked]
+description = "Same filesystem boundary as persona-standard, with owner-selected public command networking; local and private networks remain blocked."
+extends = "persona-standard"
+
+[permissions.persona-networked.network]
+enabled = true
+allow_local_binding = false
+
+[permissions.persona-networked.network.domains]
+"*" = "allow"
+
+[projects."/Users/owner/Desktop/CodexSpace/<private_workspace>"]
+trust_level = "trusted"

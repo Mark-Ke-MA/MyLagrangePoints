@@ -1,0 +1,520 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>Ke (Mark) Ma</dc:creator><dc:rights>© 2026 Ke (Mark) Ma. All rights reserved. No licence is granted to copy, modify or redistribute.</dc:rights><dc:source>https://github.com/Mark-Ke-MA/MyLagrangePoints</dc:source></rdf:Description></rdf:RDF></metadata>
+ <title id="title">Research 工作区 · 认知链母版</title>
+ <desc id="description">Research 工作区：文献证据、Paper2 稿件结构、论证与编译，以及学术报告和阶段记录。</desc>
+ <defs>
+  <linearGradient id="paper" x2="0" y2="1">
+   <stop stop-color="#f8f9f3" />
+   <stop offset="1" stop-color="#eef1e7" />
+  </linearGradient>
+  <linearGradient id="shell" x2="0" y2="1">
+   <stop stop-color="#fbfcf6" />
+   <stop offset="1" stop-color="#eaf0e1" />
+  </linearGradient>
+  <linearGradient id="board" x2="1" y2="1">
+   <stop stop-color="#2b3e32" />
+   <stop offset="1" stop-color="#1c2c24" />
+  </linearGradient>
+  <linearGradient id="folder" x2="0" y2="1">
+   <stop stop-color="#f8fbe9" />
+   <stop offset="1" stop-color="#d9e6c2" />
+  </linearGradient>
+  <linearGradient id="page" x2="1" y2="1">
+   <stop stop-color="#fbffe9" />
+   <stop offset="1" stop-color="#d5e8af" />
+  </linearGradient>
+  <linearGradient id="shield" x2="0" y2="1">
+   <stop stop-color="#e5f8b0" />
+   <stop offset="1" stop-color="#b9d779" />
+  </linearGradient>
+  <linearGradient id="in-front" x2="1" y2="1">
+   <stop stop-color="#e3f5ff" />
+   <stop offset=".55" stop-color="#a9cde4" />
+   <stop offset="1" stop-color="#759ebd" />
+  </linearGradient>
+  <linearGradient id="out-front" x2="1" y2="1">
+   <stop stop-color="#f9e8bb" />
+   <stop offset=".55" stop-color="#e4bc6a" />
+   <stop offset="1" stop-color="#b78b3d" />
+  </linearGradient>
+  <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+   <circle cx="1" cy="1" r=".7" fill="#a7b69a" opacity=".28" />
+  </pattern>
+  <pattern id="board-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+   <circle cx="1" cy="1" r=".7" fill="#b8c99e" opacity=".15" />
+  </pattern>
+  <filter id="soft" x="-25%" y="-25%" width="160%" height="180%">
+   <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#344c2a" flood-opacity=".12" />
+  </filter>
+  <filter id="raised" x="-30%" y="-30%" width="170%" height="190%">
+   <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#10251a" flood-opacity=".24" />
+  </filter>
+  <marker id="nav-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+   <path d="M1 1 7 4 1 7" fill="none" stroke="#a5bc8c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </marker>
+  <marker id="method-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+   <path d="M1 1 7 4 1 7" fill="none" stroke="#d4eaa9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  </marker>
+  <marker id="in-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+   <path d="M1 1 7 4 1 7" fill="none" stroke="#83b0ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </marker>
+  <marker id="out-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+   <path d="M1 1 7 4 1 7" fill="none" stroke="#d4ad61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </marker>
+  <marker id="maint-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+   <path d="M1 1 7 4 1 7" fill="none" stroke="#e49a89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </marker>
+  <mask id="horizontal-underpasses" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+   <rect width="1600" height="900" fill="white" />
+   <rect x="657" y="716" width="20" height="22" fill="black" />
+   <rect x="1282" y="716" width="20" height="22" fill="black" />
+  </mask>
+  <g id="depth-arrow">
+   <path d="M39 12 28 27 22 21 22 46 47 40 41 34 53 20Z" stroke-width="1.2" />
+   <path d="M39 12 53 20 41 34" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.5" />
+  </g>
+  <symbol id="document" viewBox="0 0 64 78">
+   <path d="M7 2H46L62 18V70Q62 76 56 76H7Q2 76 2 70V8Q2 2 7 2Z" fill="url(#page)" stroke="#b6c99b" stroke-width="1.6" />
+   <path d="M46 2V13Q46 18 51 18H62" fill="#e6f1cf" stroke="#b6c99b" stroke-width="1.4" />
+   <path d="M8 23V68Q8 70 11 70H54" fill="none" stroke="#fff" stroke-opacity=".45" />
+  </symbol>
+  <symbol id="folder-large" viewBox="0 0 240 150">
+   <path d="M1 18V9Q1 1 9 1H78Q85 1 91 11L96 18" fill="#e2edcd" stroke="#a9bd8f" stroke-width="1.5" />
+   <rect x="1" y="13" width="238" height="136" rx="11" fill="url(#folder)" stroke="#a9bd8f" stroke-width="1.5" />
+   <path d="M12 21H228" stroke="#fff" stroke-opacity=".5" />
+  </symbol>
+  <symbol id="folder-small" viewBox="0 0 220 110">
+   <path d="M1 15V8Q1 1 8 1H70Q77 1 83 9L87 15" fill="#e2edcd" stroke="#a9bd8f" stroke-width="1.5" />
+   <rect x="1" y="12" width="218" height="97" rx="10" fill="url(#folder)" stroke="#a9bd8f" stroke-width="1.5" />
+  </symbol>
+  <symbol id="book" viewBox="0 0 38 42">
+   <path d="M7 2H30Q35 2 35 7V37H7Q2 37 2 32V7Q2 2 7 2Z" fill="#f1f7df" stroke="#9db67c" stroke-width="1.4" />
+   <path d="M9 2V36M3 32H32" fill="none" stroke="#a5ba89" stroke-width="1.4" />
+   <path d="M16 12H28M16 19H26" stroke="#93aa75" stroke-width="1.8" stroke-linecap="round" />
+  </symbol>
+  <symbol id="memo" viewBox="0 0 70 64">
+   <path d="M4 13V49C4 64 66 64 66 49V13" fill="#dcebf5" stroke="#8eafc6" stroke-width="1.5" />
+   <path d="M4 29C4 44 66 44 66 29M4 43C4 58 66 58 66 43" fill="none" stroke="#8eafc6" stroke-width="1.4" />
+   <ellipse cx="35" cy="13" rx="31" ry="11" fill="#eff7fc" stroke="#8eafc6" stroke-width="1.5" />
+  </symbol>
+  <mask id="workflow-entry-underpass" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+   <rect width="1600" height="900" fill="white" />
+   <rect x="562" y="387" width="13" height="6" fill="black" />
+  </mask>
+  <mask id="structure-output-underpass" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+   <rect width="1600" height="900" fill="white" />
+   <rect x="582" y="554" width="13" height="6" fill="black" />
+   <rect x="582" y="626" width="13" height="6" fill="black" />
+  </mask>
+  <mask id="coding-graphs-underpass" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+   <rect width="1600" height="900" fill="white" />
+   <rect x="1338" y="411" width="13" height="6" fill="black" />
+   <rect x="1283" y="502" width="13" height="6" fill="black" />
+  </mask>
+  <symbol id="manuscript-folder" viewBox="0 0 32 26">
+   <path d="M2 8V4Q2 2 5 2H13L18 7" fill="#dce9c6" stroke="#9eb781" stroke-width="1.2" />
+   <rect x="2" y="7" width="28" height="17" rx="3" fill="#edf4dc" stroke="#9eb781" stroke-width="1.2" />
+  </symbol>
+  <symbol id="argument-outline" viewBox="0 0 24 24">
+   <path d="M5 5H19M5 12H15M5 19H20M2 5H3M2 12H3M2 19H3" fill="none" stroke="#78945a" stroke-width="1.7" stroke-linecap="round" />
+  </symbol>
+  <clipPath id="portrait-clip">
+   <rect x="65" y="88" width="160" height="160" rx="24" />
+  </clipPath>
+ <clipPath id="room-boundary"><rect x="331" y="171" width="998" height="530" rx="20" /></clipPath>
+<linearGradient id="milk" x2="0.65" y2="1"><stop stop-color="#fbfff0" /><stop offset=".55" stop-color="#edf5de" /><stop offset="1" stop-color="#cddfc7" /></linearGradient>
+<symbol id="frost-document" viewBox="0 0 64 78"><path d="M7 2H46L62 18V70Q62 76 56 76H7Q2 76 2 70V8Q2 2 7 2Z" fill="url(#milk)" stroke="#d0ddc4" stroke-width="1.6" /><path d="M46 2V13Q46 18 51 18H62" fill="#e6f1cf" stroke="#d0ddc4" stroke-width="1.4" /><path d="M8 23V68Q8 70 11 70H54" fill="none" stroke="#fff" stroke-opacity=".45" /></symbol>
+<clipPath id="frost-regions"><path d="M7 2H46L62 18V70Q62 76 56 76H7Q2 76 2 70V8Q2 2 7 2Z" transform="translate(425 240)" /><path d="M7 2H46L62 18V70Q62 76 56 76H7Q2 76 2 70V8Q2 2 7 2Z" transform="translate(425 354)" /><path d="M7 2H46L62 18V70Q62 76 56 76H7Q2 76 2 70V8Q2 2 7 2Z" transform="translate(425 468)" /><path d="M7 2H46L62 18V70Q62 76 56 76H7Q2 76 2 70V8Q2 2 7 2Z" transform="translate(425 582)" /><rect x="610" y="250" width="180" height="170" rx="9" /><rect x="800" y="244" width="480" height="440" rx="9" transform="translate(15 0)" /><rect x="815" y="300" width="450" height="214" rx="9" transform="translate(15 0) translate(0 60)" /><rect x="842" y="335" width="145" height="31" rx="6" transform="translate(15 0) translate(0 60) translate(140 0)" /><rect x="842" y="378" width="400" height="119" rx="9" transform="translate(15 0) translate(0 60)" /><path d="M7 2H46L62 18V70Q62 76 56 76H7Q2 76 2 70V8Q2 2 7 2Z" transform="translate(15 0) translate(0 60)" /><rect x="1166" y="427" width="39" height="30" rx="4" transform="translate(15 0) translate(0 60)" /><rect x="1115" y="304" width="150" height="27" rx="6" transform="translate(15 0)" /><rect x="800" y="640" width="180" height="46" rx="9" transform="translate(-190 -110)" /><rect x="1055" y="640" width="180" height="46" rx="9" transform="translate(-445 -40)" /><rect x="610" y="444" width="180" height="46" rx="9" /></clipPath><clipPath id="original-face-clip"><rect x="58" y="278" width="72" height="72" rx="12"/></clipPath></defs>
+ <style>
+  text{font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;fill:#30452f;font-size:21px}
+  .mono{letter-spacing:.3px}.light{fill:#e7efdc}.muted{fill:#7b8d70}.small{font-size:19px}
+  .nav{fill:none;stroke:#a5bc8c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .method{fill:none;stroke:#d4eaa9;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .in{fill:none;stroke:#83b0ce;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .out{fill:none;stroke:#d4ad61;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .maint{fill:none;stroke:#e49a89;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .ink{fill:none;stroke:#6f8c50;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ 
+ .m-ink{fill:none;stroke:#78945a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+ <rect width="1600" height="900" fill="url(#paper)" />
+ <rect width="1600" height="900" fill="url(#dots)" />
+ <g fill="#7e9867" transform="translate(38 36)">
+  <circle r="4" />
+  <circle cx="13" r="4" />
+  <circle cx="26" r="4" />
+  <circle cy="13" r="4" />
+  <circle cx="13" cy="13" r="4" />
+  <circle cx="26" cy="13" r="4" />
+ </g>
+ <text x="82" y="55" style="font-size:30px;font-weight:500;letter-spacing:-.7px">Research 工作区</text>
+ <g id="persona-portrait" role="img" aria-label="Research头像占位">
+  <rect x="64" y="87" width="162" height="162" rx="25" fill="#eef3e4" stroke="#b4c4a4" filter="url(#soft)" />
+  <g id="portrait-content">
+   <g class="letter-avatar"><rect x="65" y="88" width="160" height="160" rx="24" fill="#c7951c"/><text x="145.0" y="168.0" text-anchor="middle" dominant-baseline="central" style="font-family:-apple-system,Helvetica,Arial,sans-serif;font-weight:700;font-size:88px;fill:#ffffff" fill="#ffffff">R</text></g>
+  </g>
+ </g>
+ <g id="diagram-layout" transform="translate(0 24)">
+  <g id="runtime-root" data-path="~/.codex-research/" transform="translate(0 73)">
+   <rect x="30" y="178" width="230" height="597" rx="23" fill="#ccd6bf" />
+   <rect x="30" y="170" width="230" height="597" rx="23" fill="#e7edde" stroke="#b4c4a4" filter="url(#soft)" />
+   <text x="145" y="204" text-anchor="middle" class="small mono muted">~/.codex-research/</text>
+   <g id="runtime-home" data-path="~/.codex-research/home/">
+    <rect x="48" y="225" width="194" height="349" rx="15" fill="#f6f9ee" stroke="#b2c39f" />
+    <text x="65" y="253" class="small mono muted">home/</text>
+    
+    <g id="agents" data-file="AGENTS.md" transform="translate(113 275)" filter="url(#raised)">
+     <use xlink:href="#document" width="64" height="78" />
+     <g class="ink" transform="translate(15 26)">
+      <path d="M0 13C0-5 34-5 34 13M5 16C5 1 29 1 29 16M10 21V13C10 4 24 4 24 13V21M15 26V13C15 10 19 10 19 13V25M1 21V16M6 27V20M27 28V21M32 24V18" />
+     </g>
+    </g>
+    <text x="145" y="380" text-anchor="middle" class="mono">AGENTS.md</text>
+    <path data-edge="main-reads-agents" d="M145 414V390" class="nav" marker-end="url(#nav-arrow)" />
+    <g id="main" data-node="main">
+     <path d="M70 414H220Q231 414 231 426V487Q231 504 145 520Q59 504 59 487V426Q59 414 70 414Z" fill="url(#shield)" stroke="#cce49f" filter="url(#raised)" />
+     <path d="M74 422H216Q222 422 222 430V482Q222 494 145 510Q68 494 68 482V430Q68 422 74 422Z" fill="none" stroke="#92aa63" opacity=".55" />
+     <text x="145" y="453" text-anchor="middle" style="font-size:25px;font-weight:500">Research</text>
+     <text x="145" y="484" text-anchor="middle" class="small">main</text>
+    </g>
+   </g>
+   <g id="memory" data-path="~/.codex-research/memory/">
+    <use xlink:href="#memo" x="110" y="633" width="70" height="64" />
+    <text x="145" y="728" text-anchor="middle" style="fill:#67849a">日级记忆</text>
+   </g>
+  </g>
+  <g id="codex-space" data-path="~/Desktop/CodexSpace/">
+   <rect x="300" y="118" width="1260" height="730" rx="29" fill="#bfccb2" />
+   <path d="M320 110V99Q320 91 329 91H535Q544 91 552 102L558 110" fill="#f6f9ee" stroke="#b7c7a9" />
+   <rect x="300" y="110" width="1260" height="730" rx="29" fill="url(#shell)" stroke="#b7c7a9" filter="url(#soft)" />
+   <text x="331" y="145" class="mono" style="font-size:23px;font-weight:500">~/Desktop/CodexSpace/</text>
+   <g id="private-workspace" data-path="Private_Research/">
+    <path d="M351 170V159Q351 152 360 152H595Q605 152 613 165L616 170" fill="#2d4032" stroke="#566f48" />
+    <rect x="330" y="178" width="1000" height="532" rx="21" fill="#aab99b" />
+    <rect x="330" y="170" width="1000" height="532" rx="21" fill="url(#board)" stroke="#57724a" filter="url(#raised)" />
+    <g clip-path="url(#room-boundary)"><rect x="330" y="170" width="1000" height="532" fill="#10251f" opacity=".58" /></g><circle cx="359" cy="201" r="9" fill="#eab308" />
+    <text x="381" y="209" class="light" style="font-size:25px;font-weight:500">R 科研写作</text>
+    <text x="1301" y="206" text-anchor="end" class="small mono" style="fill:#a8bc97">Private_Research/</text>
+    <g id="workflow-routes" data-from="workflow">
+     <path d="M489 390H610" class="method" id="workflow-citations" data-from="workflow" data-to="citations" marker-end="url(#method-arrow)" mask="url(#workflow-entry-underpass)" />
+     <g id="workflow-specs" data-from="workflow" data-to="public-specs" data-edge="workflow-specs">
+      <path d="M584 390V553C591 553 591 561 584 561V625C591 625 591 633 584 633V664Q584 674 594 674H650Q660 674 660 684V702" class="method" />
+      <path d="M660 702V712C660 718 670 716 670 722V732C670 738 660 736 660 742V753" class="nav" marker-end="url(#nav-arrow)" />
+     </g>
+     <circle cx="584" cy="390" r="3" fill="#d4eaa9" />
+     <path id="workflow-profile" data-from="workflow" data-to="profile" d="M584 467H610" class="method" marker-end="url(#method-arrow)" />
+     <circle cx="584" cy="467" r="3" fill="#d4eaa9" />
+    </g>
+    <g id="structure-routes" data-from="structure">
+     <path d="M489 276H610" class="nav" id="structure-citations" data-from="structure" data-to="citations" marker-end="url(#nav-arrow)" />
+     <path d="M532 276V224Q532 214 542 214H1000Q1010 214 1010 224V244" class="nav" id="structure-writings" data-from="structure" data-to="writings" marker-end="url(#nav-arrow)" />
+     <path d="M532 276H554Q564 276 564 286V386C571 386 571 394 564 394V619Q564 629 574 629H610" class="nav" id="structure-output-trunk" mask="url(#structure-output-underpass)" marker-end="url(#nav-arrow)" data-to="reports" />
+     <path d="M564 557H610" class="nav" id="structure-presentations" data-from="structure" data-to="presentations" marker-end="url(#nav-arrow)" mask="url(#structure-output-underpass)" />
+     <circle cx="532" cy="276" r="3" fill="#a5bc8c" />
+     <circle cx="564" cy="557" r="3" fill="#a5bc8c" />
+    </g>
+    <g id="structure" data-file="STRUCTURE.md" transform="translate(425 240)">
+     <use xlink:href="#frost-document" width="64" height="78" filter="url(#raised)" />
+     <g class="ink" transform="translate(13 28)">
+      <path d="M0 3 12-1 24 3 36-1V27L24 31 12 27 0 31ZM12-1V27M24 3V31" />
+      <circle cx="18" cy="14" r="3" />
+      <path d="M18 17V21" />
+     </g>
+     <text x="32" y="107" text-anchor="middle" class="mono light">STRUCTURE.md</text>
+    </g>
+    <g id="workflow" data-file="WORKFLOW.md" transform="translate(425 354)">
+     <use xlink:href="#frost-document" width="64" height="78" filter="url(#raised)" />
+     <g class="ink" transform="translate(14 30)">
+      <circle cx="4" cy="0" r="4" />
+      <circle cx="30" cy="27" r="4" />
+      <path d="M8 0H21Q30 0 30 8Q30 15 21 15H12Q4 15 4 22Q4 27 12 27H26" />
+     </g>
+     <text x="32" y="107" text-anchor="middle" class="mono light">WORKFLOW.md</text>
+    </g>
+    <g id="agent2user" data-file="AGENT2USER.md" transform="translate(425 468)">
+     <use xlink:href="#frost-document" width="64" height="78" filter="url(#raised)" />
+     <ellipse cx="31" cy="45" rx="20" ry="9" fill="#ad9456" opacity=".12" />
+     <ellipse cx="31" cy="45" rx="20" ry="9" fill="none" stroke="#c8b172" stroke-width="1.3" />
+     <use xlink:href="#depth-arrow" transform="translate(3 5) rotate(180 37.5 29)" fill="#9e844c" stroke="none" opacity=".25" />
+     <use xlink:href="#depth-arrow" transform="rotate(180 37.5 29)" fill="url(#out-front)" stroke="#bd984e" />
+     <text x="32" y="107" text-anchor="middle" class="mono light">AGENT2USER.md</text>
+    </g>
+    <g id="user2agent" data-file="USER2AGENT.md" transform="translate(425 582)">
+     <use xlink:href="#frost-document" width="64" height="78" filter="url(#raised)" />
+     <ellipse cx="31" cy="45" rx="20" ry="9" fill="#7b9caa" opacity=".12" />
+     <ellipse cx="31" cy="45" rx="20" ry="9" fill="none" stroke="#93b7ca" stroke-width="1.3" />
+     <use xlink:href="#depth-arrow" transform="translate(3 5)" fill="#5f86a0" stroke="none" opacity=".25" />
+     <use xlink:href="#depth-arrow" fill="url(#in-front)" stroke="#82a9c3" />
+     <text x="32" y="107" text-anchor="middle" class="mono light">USER2AGENT.md</text>
+    </g>
+    <g id="citations" data-directory="Citations/">
+     <path d="M610 260V245Q610 238 617 238H705.7L721.7 260" fill="#e1edcc" stroke="#a9bd8f" />
+     <rect x="610" y="250" width="180" height="170" rx="9" fill="#eef5e3" stroke="#a9bd8f" />
+     <use x="623" y="261" width="23" height="27" xlink:href="#book" />
+     <text x="655" y="279" style="font-size:22px">Citations/</text>
+     <rect x="632" y="306" width="107" height="98" rx="5" fill="#e7efd8" stroke="#b4c69e" />
+     <rect x="640" y="300" width="107" height="98" rx="5" fill="#e7efd8" stroke="#b4c69e" />
+     <g id="literature-card">
+      <rect x="648" y="294" width="107" height="98" rx="5" fill="#f8faef" stroke="#a8be8d" />
+      <path d="M658 310H676M658 315H671" class="m-ink" />
+      <text x="685" y="317" style="font-size:16px">摘要</text>
+      <path d="M659 338V348H674M662 345 667 341 671 344 676 337" class="m-ink" />
+      <text x="685" y="347" style="font-size:16px">证据</text>
+      <text x="657" y="377" style="font-size:15px" fill="#7a9460">{ }</text>
+      <text x="685" y="377" style="font-size:16px">BibTeX</text>
+      <path d="M655 326H748" class="m-ink" opacity=".22" />
+      <path d="M655 356H748" class="m-ink" opacity=".22" />
+     </g>
+    </g>
+    <g id="writings" data-directory="Writings/" transform="translate(15 0)">
+     <path d="M800 254V239Q800 232 807 232H930L946 254" fill="#e1edcc" stroke="#a9bd8f" />
+     <rect x="800" y="244" width="480" height="440" rx="9" fill="#eef5e3" stroke="#a9bd8f" />
+     <use x="813" y="255" width="23" height="27" xlink:href="#frost-document" />
+     <text x="845" y="273" style="font-size:22px">Writings/</text>
+     <g id="paper2" data-directory="Writings/Paper2/" transform="translate(0 60)">
+      <path d="M815 310V295Q815 288 822 288H945L961 310" fill="#e1edcc" stroke="#a9bd8f" />
+      <rect x="815" y="300" width="450" height="214" rx="9" fill="#eef5e3" stroke="#a9bd8f" />
+      <use x="828" y="311" width="23" height="27" xlink:href="#manuscript-folder" />
+      <text x="860" y="329" style="font-size:22px">Paper 2</text>
+      <g id="abstract" data-directory="abstract/" transform="translate(140 0)">
+       <rect x="842" y="335" width="145" height="31" rx="6" fill="#edf4df" stroke="#b2c69a" />
+       <use x="852" y="340" width="18" height="21" xlink:href="#argument-outline" />
+       <text x="878" y="357" style="font-size:17px">abstract/</text>
+      </g>
+      <g id="manuscript-main" data-directory="MAIN/">
+       <path d="M842 388V373Q842 366 849 366H972L988 388" fill="#e1edcc" stroke="#a9bd8f" />
+       <rect x="842" y="378" width="400" height="119" rx="9" fill="#eef5e3" stroke="#a9bd8f" />
+       <use x="855" y="389" width="23" height="27" xlink:href="#manuscript-folder" />
+       <text x="887" y="407" style="font-size:22px">MAIN/</text>
+       <g id="comments" data-directory="MAIN/comments/">
+        <path d="M1118 385H1222Q1229 385 1229 392V404Q1229 411 1222 411H1131L1121 417V411H1118Q1111 411 1111 404V392Q1111 385 1118 385Z" fill="#f5f8eb" stroke="#b1c49b" />
+        <text x="1170" y="404" style="font-size:16px" text-anchor="middle">comments/</text>
+       </g>
+       <g id="reference-bib" data-file="MAIN/reference.bib">
+        <use x="868" y="423" width="31" height="35" xlink:href="#book" />
+        <text x="896" y="486" style="font-size:16px" text-anchor="middle">reference.bib</text>
+       </g>
+       <g id="main-tex" data-file="MAIN/main.tex">
+        <use x="1020" y="419" width="43" height="51" xlink:href="#frost-document" />
+        <text x="1041" y="453" style="font-size:14px" text-anchor="middle">TeX</text>
+        <text x="1041" y="486" style="font-size:17px" text-anchor="middle">main.tex</text>
+       </g>
+       <g id="graphs" data-directory="MAIN/graphs/">
+        <path d="M1166 430V423Q1166 420 1170 420H1184L1192 428" fill="#dfebc9" stroke="#abc28e" />
+        <rect x="1166" y="427" width="39" height="30" rx="4" fill="#eff5df" stroke="#a6be89" />
+        <path d="M1172 451V434M1172 451H1199M1177 446 1183 439 1188 443 1197 433" class="m-ink" />
+        <text x="1185" y="486" style="font-size:17px" text-anchor="middle">graphs/</text>
+       </g>
+      </g>
+     </g>
+     <g id="paper1" transform="translate(0 -274)">
+      <rect x="815" y="578" width="140" height="27" rx="6" fill="#edf4df" stroke="#b6c99e" />
+      <use x="823" y="583" width="18" height="17" xlink:href="#manuscript-folder" />
+      <text x="847" y="597" style="font-size:16px">Paper 1</text>
+     </g>
+     <g id="paper3" transform="translate(0 -274)">
+      <rect x="965" y="578" width="140" height="27" rx="6" fill="#edf4df" stroke="#b6c99e" />
+      <use x="973" y="583" width="18" height="17" xlink:href="#manuscript-folder" />
+      <text x="997" y="597" style="font-size:16px">Paper 3</text>
+     </g>
+     <g id="finished-paper" data-node="finished-paper">
+      <path d="M1180 591H1232L1255 613V670Q1255 679 1246 679H1181Q1175 679 1175 672V598Q1175 591 1180 591Z" fill="#d6e1c7" opacity=".55" />
+      <path d="M1176 586H1228L1250 608V668Q1250 674 1244 674H1176Q1170 674 1170 668V592Q1170 586 1176 586Z" fill="url(#page)" stroke="#99af7d" stroke-width="1.4" filter="url(#raised)" />
+      <path d="M1228 586V603Q1228 608 1233 608H1250" fill="#e0ebcd" stroke="#99af7d" stroke-width="1.2" />
+      <text x="1179" y="601" style="font-size:6.5px" fill="#7f9469">ASTRONOMY</text>
+      <g transform="translate(1210 626) rotate(-23)">
+       <ellipse rx="28" ry="10" fill="#dce9dc" opacity=".65" />
+       <path d="M-28 3C-16-13 16-16 25-4C33 9 10 17-5 9C-17 2-2-8 10-2C18 3 6 9 0 3M28-3C16 13-16 16-25 4C-33-9-10-17 5-9C17-2 2 8-10 2C-18-3-6-9 0-3" fill="none" stroke="#92ad9c" stroke-width="1.3" stroke-linecap="round" />
+       <ellipse rx="6" ry="3.6" fill="#d3b86a" />
+       <ellipse rx="2.5" ry="1.8" fill="#fff8d9" />
+       <path d="M-22.2 -12H-17.8M-20 -14.2V-9.8" stroke="#92a575" stroke-width=".9" stroke-linecap="round" />
+       <path d="M17.3 10H20.7M19 8.3V11.7" stroke="#92a575" stroke-width=".9" stroke-linecap="round" />
+       <path d="M24.3 -10H27.7M26 -11.7V-8.3" stroke="#92a575" stroke-width=".9" stroke-linecap="round" />
+      </g>
+      <path d="M1183 648H1231" stroke="#a3b58b" stroke-width="1" stroke-linecap="round" opacity=".7" />
+      <path d="M1183 653H1236" stroke="#a3b58b" stroke-width="1" stroke-linecap="round" opacity=".7" />
+      <path d="M1183 658H1224" stroke="#a3b58b" stroke-width="1" stroke-linecap="round" opacity=".7" />
+      <path d="M1183 665H1201" stroke="#a3b58b" stroke-width=".65" stroke-linecap="round" opacity=".7" />
+      <path d="M1206 665H1236" stroke="#a3b58b" stroke-width=".65" stroke-linecap="round" opacity=".7" />
+     </g>
+     <g id="thesis" data-directory="Writings/PhD_Thesis/">
+      <rect x="1115" y="304" width="150" height="27" rx="6" fill="#edf4df" stroke="#b6c99e" />
+      <use x="1123" y="309" width="18" height="17" xlink:href="#manuscript-folder" />
+      <text x="1147" y="323" style="font-size:16px">Thesis</text>
+     </g>
+     <g id="doctor-polish" data-node="doctor-polish">
+      <rect x="835" y="605" width="135" height="40" rx="8" fill="#faf3d9" stroke="#c9bd86" />
+      <g transform="translate(846 615)" fill="none" stroke="#a59a60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M2 18 5 10 16-1 21 4 10 15ZM5 10 10 15M2 18 10 15M14 1 19 6" />
+      </g>
+      <text x="879" y="632" style="font-size:19px" fill="#716a40">我的微调</text>
+     </g>
+    </g>
+    <g id="presentations" data-directory="Presentations/" transform="translate(-190 -110)">
+     <path d="M800 650V635Q800 628 807 628H930L946 650" fill="#e1edcc" stroke="#a9bd8f" />
+     <rect x="800" y="640" width="180" height="46" rx="9" fill="#eef5e3" stroke="#a9bd8f" />
+     <text x="848" y="669" style="font-size:16px">Presentations/</text>
+     <g transform="translate(814 651)" class="m-ink">
+      <rect width="23" height="17" rx="2" />
+      <path d="M11 17V25M4 25H18M4 12 9 7 14 10 20 4" class="m-ink" />
+     </g>
+    </g>
+    <g id="reports" data-directory="Reports/" transform="translate(-445 -40)">
+     <path d="M1055 650V635Q1055 628 1062 628H1185L1201 650" fill="#e1edcc" stroke="#a9bd8f" />
+     <rect x="1055" y="640" width="180" height="46" rx="9" fill="#eef5e3" stroke="#a9bd8f" />
+     <text x="1103" y="669" style="font-size:16px">Reports/</text>
+     <g transform="translate(1069 651)" class="m-ink">
+      <rect width="22" height="25" rx="2" />
+      <path d="M0 7H22M5-2V4M17-2V4M5 13H17M5 18H14" class="m-ink" />
+     </g>
+    </g>
+    <g id="profile" data-directory="Profile/">
+     <path d="M610 454V439Q610 432 617 432H714L730 454" fill="#e1edcc" stroke="#a9bd8f" />
+     <rect x="610" y="444" width="180" height="46" rx="9" fill="#eef5e3" stroke="#a9bd8f" />
+     <g transform="translate(624 455)" class="m-ink">
+      <rect width="25" height="24" rx="3" />
+      <circle cx="8" cy="8" r="3" />
+      <path d="M3 19C3 12 13 12 13 19M17 7H22M17 12H22M17 17H21" />
+     </g>
+     <text x="659" y="473" style="font-size:19px">Profile/</text>
+    </g>
+    <g id="profile-routes">
+     <path id="profile-writings" data-from="profile" data-to="writings" d="M790 480Q800 480 800 490V506Q800 516 810 516H815" class="nav" marker-end="url(#nav-arrow)" />
+    </g>
+   </g>
+   <g id="peer-workspaces">
+    <g data-persona="system" transform="translate(1370 185)" id="peer-1">
+     <path d="M0 12V5Q0 0 6 0H54L65 12" fill="#f3f7e9" stroke="#bccbb0" />
+     <rect y="10" width="160" height="69" rx="9" fill="url(#folder)" stroke="#bccbb0" />
+     <path d="M17 28V62" stroke="#22c55e" stroke-width="4" />
+     <text x="38" y="55" style="font-size:25px">S</text>
+     <text x="75" y="54">系统</text>
+    </g>
+    <g data-persona="pathway" transform="translate(1370 285)" id="peer-2">
+     <path d="M0 12V5Q0 0 6 0H54L65 12" fill="#f3f7e9" stroke="#bccbb0" />
+     <rect y="10" width="160" height="69" rx="9" fill="url(#folder)" stroke="#bccbb0" />
+     <path d="M17 28V62" stroke="#f472b6" stroke-width="4" />
+     <text x="38" y="55" style="font-size:25px">P</text>
+     <text x="75" y="54">求职</text>
+    </g>
+    <g data-persona="coding" transform="translate(1370 385)" id="peer-3">
+     <path d="M0 12V5Q0 0 6 0H54L65 12" fill="#f3f7e9" stroke="#bccbb0" />
+     <rect y="10" width="160" height="69" rx="9" fill="url(#folder)" stroke="#bccbb0" />
+     <path d="M17 28V62" stroke="#ef4444" stroke-width="4" />
+     <text x="38" y="55" style="font-size:25px">C</text>
+     <text x="75" y="54">科研代码</text>
+    </g>
+    <g data-persona="life" transform="translate(1370 485)" id="peer-4">
+     <path d="M0 12V5Q0 0 6 0H54L65 12" fill="#f3f7e9" stroke="#bccbb0" />
+     <rect y="10" width="160" height="69" rx="9" fill="url(#folder)" stroke="#bccbb0" />
+     <path d="M17 28V62" stroke="#3b82f6" stroke-width="4" />
+     <text x="38" y="55" style="font-size:25px">L</text>
+     <text x="75" y="54">生活</text>
+    </g>
+    <g data-persona="tester" transform="translate(1370 585)" id="peer-5">
+     <path d="M0 12V5Q0 0 6 0H54L65 12" fill="#f3f7e9" stroke="#bccbb0" />
+     <rect y="10" width="160" height="69" rx="9" fill="url(#folder)" stroke="#bccbb0" />
+     <path d="M17 28V62" stroke="#697078" stroke-width="4" />
+     <text x="38" y="55" style="font-size:25px">T</text>
+     <text x="75" y="54">测试</text>
+    </g>
+   </g>
+   <g id="public-directories">
+    <g id="public-handoff" data-path="Public_Handoff/" transform="translate(330 752)">
+     <path d="M1 13V5Q1 1 6 1H80L94 13" fill="#f5f9ed" stroke="#b8c9a6" />
+     <rect x="1" y="11" width="278" height="69" rx="9" fill="url(#folder)" stroke="#b8c9a6" />
+     <g class="ink" transform="translate(21 33)">
+      <rect width="35" height="25" rx="3" />
+      <path d="M1 2 17 14 34 2M9-5H41V18" />
+     </g>
+     <text x="75" y="57" class="mono" style="font-size:20px">Public_Handoff</text>
+    </g>
+    <g id="public-specs" data-path="Public_Specs/" transform="translate(637 752)">
+     <path d="M1 13V5Q1 1 6 1H80L94 13" fill="#f5f9ed" stroke="#b8c9a6" />
+     <rect x="1" y="11" width="278" height="69" rx="9" fill="url(#folder)" stroke="#b8c9a6" />
+     <use xlink:href="#book" x="25" y="27" width="35" height="39" />
+     <text x="77" y="57" class="mono" style="font-size:20px">Public_Specs</text>
+    </g>
+    <g id="public-inbox" data-path="Public_Inbox/" transform="translate(944 752)">
+     <path d="M1 13V5Q1 1 6 1H80L94 13" fill="#f5f9ed" stroke="#b8c9a6" />
+     <rect x="1" y="11" width="278" height="69" rx="9" fill="url(#folder)" stroke="#b8c9a6" />
+     <g class="ink" transform="translate(25 28)">
+      <path d="M0 19 7 2H29L36 19V35H0ZM0 19H10L14 25H22L26 19H36" />
+     </g>
+     <text x="78" y="57" class="mono" style="font-size:20px">Public_Inbox</text>
+    </g>
+   </g>
+  </g>
+  <g id="parallel-entries" data-from="agents">
+   <path d="M177 383H306Q316 383 316 373V286Q316 276 326 276H425" fill="none" stroke="#9caf86" stroke-width="1.8" marker-end="url(#nav-arrow)" />
+   <path d="M306 383H425" fill="none" stroke="#9caf86" stroke-width="1.8" marker-end="url(#nav-arrow)" />
+   <circle cx="306" cy="383" r="3" fill="#9caf86" />
+  </g>
+  <path id="user-to-main" data-from="user2agent" data-to="main" d="M425 618H305Q295 618 295 608V523Q295 513 285 513H231" class="in" marker-end="url(#in-arrow)" />
+  <path id="handoff-to-main" data-from="public-handoff" data-to="main" d="M330 793H291Q281 793 281 783V537Q281 527 271 527H231" class="in" marker-end="url(#in-arrow)" />
+  <path id="main-to-user" data-from="main" data-to="agent2user" d="M231 499H425" class="out" marker-end="url(#out-arrow)" />
+  <path id="memory-to-main" data-from="memory" data-to="main" d="M145 708V593" class="in" marker-end="url(#in-arrow)" />
+  <path id="main-to-handoff" data-from="main" data-to="public-handoff" d="M231 541H257Q267 541 267 551V797Q267 807 277 807H330" class="out" marker-end="url(#out-arrow)" />
+  <g id="peer-handoff-routes" data-to="public-handoff">
+   <path data-from="peer-1" d="M1370 230H1340" class="in" />
+   <path data-from="peer-2" d="M1370 330H1340" class="in" />
+   <path data-from="peer-3" d="M1370 430H1340" class="in" />
+   <path data-from="peer-4" d="M1370 530H1340" class="in" />
+   <path data-from="peer-5" d="M1370 630H1340" class="in" />
+   <path data-edge="peers-handoff" d="M1340 230V410C1347 410 1347 418 1340 418V710Q1340 720 1330 720H580Q570 720 570 730V763" class="in" mask="url(#horizontal-underpasses)" marker-end="url(#in-arrow)" />
+   <g fill="#83b0ce">
+    <circle cx="1340" cy="330" r="3" />
+    <circle cx="1340" cy="430" r="3" />
+    <circle cx="1340" cy="530" r="3" />
+    <circle cx="1340" cy="630" r="3" />
+   </g>
+  </g>
+  <g id="handoff-peer-routes" data-from="public-handoff">
+   <path data-edge="handoff-peers" d="M590 763V744Q590 734 600 734H1533Q1543 734 1543 724V230" class="out" mask="url(#horizontal-underpasses)" />
+   <path data-to="peer-1" d="M1543 230H1530" class="out" marker-end="url(#out-arrow)" />
+   <path data-to="peer-2" d="M1543 330H1530" class="out" marker-end="url(#out-arrow)" />
+   <path data-to="peer-3" d="M1543 430H1530" class="out" marker-end="url(#out-arrow)" />
+   <path data-to="peer-4" d="M1543 530H1530" class="out" marker-end="url(#out-arrow)" />
+   <path data-to="peer-5" d="M1543 630H1530" class="out" marker-end="url(#out-arrow)" />
+   <g fill="#d4ad61">
+    <circle cx="1543" cy="330" r="3" />
+    <circle cx="1543" cy="430" r="3" />
+    <circle cx="1543" cy="530" r="3" />
+    <circle cx="1543" cy="630" r="3" />
+   </g>
+  </g>
+  <g id="line-legend" transform="translate(1305 753)">
+   <path d="M0 0H39" class="nav" marker-end="url(#nav-arrow)" />
+   <text x="54" y="7" class="small muted">认知触角</text>
+   <path d="M0 22H39" class="maint" marker-end="url(#maint-arrow)" />
+   <text x="54" y="29" class="small muted">学术产出</text>
+   <path d="M0 44H39" class="in" marker-end="url(#in-arrow)" />
+   <text x="54" y="51" class="small muted">任务接收</text>
+   <path d="M0 66H39" class="out" marker-end="url(#out-arrow)" />
+   <text x="54" y="73" class="small muted">任务派发/汇报</text>
+  </g>
+  <g id="academic-flow">
+   <path d="M790 386H800Q810 386 810 396V495Q810 505 820 505H883" class="maint" id="citation-bib" data-from="citations" data-to="reference-bib" marker-end="url(#maint-arrow)" />
+   <path d="M914 505H1035" class="maint" id="bib-tex" data-from="reference-bib" data-to="main-tex" marker-end="url(#maint-arrow)" />
+   <path d="M1181 505H1078" class="maint" id="graphs-tex" data-from="graphs" data-to="main-tex" marker-end="url(#maint-arrow)" />
+   <path d="M1041 426V446Q1041 456 1048 456Q1052 456 1052 466V479" class="maint" id="abstract-tex" data-from="abstract" data-to="main-tex" marker-end="url(#maint-arrow)" />
+   <path d="M1126 458H1080Q1070 458 1070 468V479" class="maint" id="comments-tex" data-from="comments" data-to="main-tex" marker-end="url(#maint-arrow)" />
+   <path d="M815 557H790" class="maint" id="writings-presentation" data-from="writings" data-to="presentations" marker-end="url(#maint-arrow)" />
+   <path d="M815 623H790" class="maint" id="writings-report" data-from="writings" data-to="reports" marker-end="url(#maint-arrow)" />
+   <path d="M1370 414H1320Q1310 414 1310 424V495Q1310 505 1300 505H1220" class="maint" id="coding-graphs" data-from="peer-3" data-to="graphs" marker-end="url(#maint-arrow)" mask="url(#coding-graphs-underpass)" />
+   <path id="tex-paper" data-from="main-tex" data-to="finished-paper" d="M1035 518H1018Q1008 518 1008 528V614Q1008 624 1018 624H1185" class="maint" marker-end="url(#maint-arrow)" />
+   <path id="thought-abstract" data-from="external-thought" data-to="abstract" d="M1020 98V244Q1020 254 1030 254H1275Q1285 254 1285 264V400Q1285 410 1275 410H1142" class="maint" marker-end="url(#maint-arrow)" />
+   <path id="profile-citations" data-from="profile" data-to="citations" d="M760 444V420" class="maint" marker-end="url(#maint-arrow)" />
+   <path id="polish-paper" data-from="doctor-polish" data-to="finished-paper" d="M985 624H1018" class="maint" />
+   <circle cx="1018" cy="624" r="3" fill="#e49a89" />
+   <path id="inbox-comments" data-from="public-inbox" data-to="comments" d="M1223 790H1275Q1285 790 1285 780V742C1285 736 1295 738 1295 732V722C1295 716 1285 718 1285 712V509C1292 509 1292 501 1285 501V468Q1285 458 1275 458H1244" class="maint" marker-end="url(#maint-arrow)" />
+  </g>
+  <g id="external-thought" data-node="doctor-thinking">
+   <rect x="810.64" y="43" width="238.48" height="55" rx="12" fill="#faf3d9" stroke="#c9bd86" filter="url(#raised)" />
+   <g transform="translate(831 55)" fill="none" stroke="#a59a60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 4C11-2 4 2 5 8C-2 10-1 20 5 22C4 29 12 32 16 27M16 4C21-2 28 2 27 8C34 10 33 20 27 22C28 29 20 32 16 27ZM16 4V27M5 8C9 7 12 9 11 13M5 22C9 20 12 22 12 25M27 8C23 7 20 9 21 13M27 22C23 20 20 22 20 25" />
+   </g>
+   <text x="881" y="80" style="font-size:24px" fill="#716a40">我的思考</text>
+  </g>
+ </g>
+<text id="art-credits" x="1560" y="892" text-anchor="end" style="font-size:12px;fill:#52665b;opacity:.58">© 2026 Ke (Mark) Ma · MyLagrangePoints</text>
+</svg>

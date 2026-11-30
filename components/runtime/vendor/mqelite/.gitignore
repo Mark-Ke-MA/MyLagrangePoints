@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+coverage.xml
+htmlcov/
+*.sqlite3
+*.sock
+*.tar.gz
+*.log
+.DS_Store

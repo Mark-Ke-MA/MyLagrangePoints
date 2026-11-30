@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+# private sanitisation inputs never enter the public repo
+private_terms.txt
+replace_map*.json
+upstream/
+.cache/
+*.private.json
+_page*.html

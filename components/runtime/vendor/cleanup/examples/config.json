@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "retention_days": 3,
+  "timezone": "Europe/London",
+  "apply_enabled": false,
+  "state_dir": "/synthetic-owner/.codex-global-cleanup",
+  "shared_backup_lock": "/synthetic-owner/.codex-mqelite/fleet/scheduler.lock",
+  "mqelite_source": "/synthetic-owner/.codex-mqelite/project/src",
+  "personas": [
+    {
+      "name": "synthetic",
+      "enabled": true,
+      "home": "/synthetic-owner/.codex-homes/synthetic",
+      "codex_socket": "/synthetic-owner/.codex-homes/synthetic/app-server-control/app-server-control.sock",
+      "history_socket": "/synthetic-owner/.codex-router/interfaces/main-history/synthetic/history.sock",
+      "mqelite": {
+        "data_root": "/synthetic-owner/.codex-mqelite/data",
+        "timezone": "Europe/London",
+        "day_boundary": "03:00",
+        "closed_days": 3
+      }
+    }
+  ]
+}

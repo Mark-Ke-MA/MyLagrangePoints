@@ -1,0 +1,7 @@
+schema_version = "mqelite.fleet.v1"
+lock_path = "/explicit/protected/fleet/scheduler.lock"
+
+[[personas]]
+persona_id = "example-persona"
+config = "/explicit/protected/configs/example-persona.toml"
+enabled = true

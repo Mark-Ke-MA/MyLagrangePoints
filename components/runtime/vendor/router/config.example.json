@@ -1,0 +1,25 @@
+{
+  "persona": "test-beta",
+  "protected_main_title": "主会话 - Test Beta",
+  "state_dir": "/Users/owner/.codex-router/state/personas/test-beta",
+  "database": "/Users/owner/.codex-router/state/personas/test-beta/router.sqlite3",
+  "digest_key_file": "/Users/owner/.codex-router/secrets/test-beta/event-digest.key",
+  "codex_home": "/Users/owner/.codex-homes/test-beta",
+  "workspace": "/Users/owner/Desktop/CodexSpace/Private_TestBeta_System",
+  "permission_profile": "persona-standard",
+  "main_approval_policy": "on-request",
+  "platform_approval_policy": "never",
+  "default_main_model": "gpt-5.6-terra",
+  "default_main_effort": "low",
+  "default_main_service_tier": "default",
+  "runtime_roots": [
+    "/Users/owner/Desktop/CodexSpace/Private_TestBeta_System",
+    "/Users/owner/Desktop/CodexSpace/Public_Inbox",
+    "/Users/owner/Desktop/CodexSpace/Public_Tools"
+  ],
+  "health_socket": "/Users/owner/.codex-router/state/personas/test-beta/health.sock",
+  "main_history_socket": "/Users/owner/.codex-router/interfaces/main-history/test-beta/history.sock",
+  "media_dir": "/Users/owner/.codex-router/state/personas/test-beta/media",
+  "telegram_config_file": "/Users/owner/.codex-router/secrets/test-beta/telegram.json",
+  "feishu_config_file": "/Users/owner/.codex-router/secrets/test-beta/feishu.json"
+}

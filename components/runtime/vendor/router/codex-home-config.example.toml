@@ -1,0 +1,33 @@
+# Install a persona-specific rendered copy as:
+#   /Users/owner/.codex-homes/<new_persona>/config.toml
+#
+# This is the first-start user-config seed, not a managed runtime file. Replace
+# every placeholder before release authorization. The protected installer uses
+# it only when config.toml is absent; later GUI/CLI edits survive app-server
+# restarts, owner-policy apply and Router releases.
+
+cli_auth_credentials_store = "file"
+approval_policy = "on-request"
+approvals_reviewer = "user"
+web_search = "live"
+service_tier = "default"
+
+[analytics]
+enabled = false
+
+[marketplaces.openai-primary-runtime]
+source_type = "local"
+source = "/Users/owner/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[features]
+memories = true
+
+[memories]
+generate_memories = true
+use_memories = true

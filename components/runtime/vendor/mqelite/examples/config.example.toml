@@ -1,0 +1,24 @@
+schema_version = "mqelite.config.v2"
+persona_id = "example-persona"
+timezone = "Europe/London"
+day_boundary = "03:00"
+hot_window_days = 30
+reconcile_closed_days = 3
+data_root = "/explicit/protected/data-root"
+[codex]
+transport = "unix"
+endpoint = "/explicit/local/app-server.sock"
+main_history_endpoint = "/explicit/local/main-history/history.sock"
+experimental_api = true
+
+[recall]
+default_max_chars = 10000
+hard_max_chars = 24000
+max_recent_days = 30
+max_search_hits = 50
+
+[security]
+reject_symlinks = true
+file_mode = "0600"
+directory_mode = "0700"
+digest_key_path = "/explicit/protected/digest-key.bin"

@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+*.tmp
+build/
+dist/
+coverage/
+test-results/*.local
+test-results/*.tmp
