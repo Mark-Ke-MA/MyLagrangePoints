@@ -78,7 +78,7 @@ def load_allowlist(path: Path | None):
             email_lines.setdefault(filename, {})[expected_line] = email
         elif separator:
             before, term, after = json.loads(rule)
-            if not term or not (before or after):
+            if not term or (filename == "*" and not (before or after)):
                 raise ValueError(f"missing term or context for {filename}")
             contexts.setdefault(filename, []).append((before, term, after))
         else:
@@ -91,13 +91,14 @@ def scan(root: Path, terms: list[str], contexts=None, email_lines=None):
     # CJK terms match anywhere.
     parts = [rf"\b{re.escape(t)}\b" if t.isascii() else re.escape(t) for t in terms]
     term_rx = re.compile("|".join(parts), re.IGNORECASE) if parts else None
+    contexts = contexts or {}
     for path in iter_files(root):
         try:
             text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
         filename = path.relative_to(root).as_posix()
-        allowed = (contexts or {}).get(filename, ())
+        allowed = (*contexts.get("*", ()), *contexts.get(filename, ()))
         remaining_email_lines = (email_lines or {}).get(filename, {}).copy()
         for lineno, line in enumerate(text.splitlines(), 1):
             for rule, rx in RULES.items():
@@ -119,7 +120,7 @@ def main() -> int:
     ap.add_argument("root", type=Path)
     ap.add_argument("--terms", type=Path, help="private terms file (never commit it)")
     ap.add_argument("--summary", action="store_true", help="print counts instead of every hit")
-    ap.add_argument("--allow", type=Path, help="allowlist of synthetic values and path-specific private-term contexts")
+    ap.add_argument("--allow", type=Path, help="allowlist of synthetic values, approved phrases, and file-specific exceptions")
     args = ap.parse_args()
 
     allowed, contexts, email_lines = load_allowlist(args.allow)

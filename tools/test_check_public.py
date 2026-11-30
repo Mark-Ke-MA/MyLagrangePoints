@@ -21,6 +21,31 @@ class PrivateTermContextTests(unittest.TestCase):
             self.assertCountEqual(hits, [("guide.md", "sample"), ("copy.md", "sample"),
                                          ("copy.md", "sample")])
 
+    def test_global_phrases_and_glossary_terms_only_cover_their_own_matches(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rules = root / "rules.txt"
+            rules.write_text(
+                '*\t["学位", "甲", ""]\n'
+                '*\t["", "甲", "期间"]\n'
+                'glossary.md\t["", "乙", ""]\n'
+            )
+            _, contexts, _ = load_allowlist(rules)
+            rules.unlink()
+            line = "甲让我整理甲期间的学位甲记录。乙。"
+            for name in ("guide.md", "glossary.md"):
+                (root / name).write_text(line)
+            hits = [(p.name, term) for p, _, _, term in scan(root, ["甲", "乙"], contexts)]
+            self.assertCountEqual(hits, [("guide.md", "甲"), ("guide.md", "乙"),
+                                         ("glossary.md", "甲")])
+
+    def test_global_private_term_requires_a_phrase(self):
+        with tempfile.TemporaryDirectory() as directory:
+            rules = Path(directory) / "rules.txt"
+            rules.write_text('*\t["", "sample", ""]\n')
+            with self.assertRaises(ValueError):
+                load_allowlist(rules)
+
     def test_context_never_suppresses_a_builtin_rule(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -29,16 +29,13 @@ ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
 /home/workspace
 0123456789abcdef0123456789abcdef
 
-# Private-term contexts: exact repository path, tab, [before, term, after].
-README.md	["我在读天体物理", "\u535a\u58eb", "。"]
-specimen/WALKTHROUGH.md	["Pathway 帮我把", "\u535a\u58eb", "期间的一个分析流水线写进简历。"]
-docs/glossary.md	["分支叫\"", "\u732b\u6bdb", "\"，系统里六个角色"]
-docs/glossary.md	["系统里六个角色曾按", "\u5185\u9601", "和六部来分工。"]
-docs_en/glossary.md	["forks are \"cat hairs\" (", "\u732b\u6bdb", "), and the six roles"]
-portfolio/deck_src.py	["　·　在读天体物理", "\u535a\u58eb", "</span>"]
-portfolio/deck_src.py	[">在读天体物理", "\u535a\u58eb", " · 数值建模、统计推断、科学计算"]
-portfolio/deck.html	["　·　在读天体物理", "\u535a\u58eb", "</span>"]
-portfolio/deck.html	[">在读天体物理", "\u535a\u58eb", " · 数值建模、统计推断、科学计算"]
+# Private-term contexts: scope, tab, [before, term, after].
+# * requires a phrase; an exact file may allow a term on its own.
+*	["天体物理", "\u535a\u58eb", ""]
+*	["", "\u535a\u58eb", "期间"]
+docs/glossary.md	["", "\u732b\u6bdb", ""]
+docs_en/glossary.md	["", "\u732b\u6bdb", ""]
+docs/glossary.md	["", "\u5185\u9601", ""]
 
 # Public attribution emails: one occurrence of each exact source line.
 MAINTAINING.md	email-line	"- 作者一律用 owner 的 GitHub noreply 身份：`86090623+Mark-Ke-MA\u0040users.noreply.github.com`。公开历史里不出现个人邮箱。"
